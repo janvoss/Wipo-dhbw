@@ -12,8 +12,16 @@ book:
   chapters:
     - index.qmd
     - Einleitung.qmd
-    - Womit.qmd
-    - Wer.qmd
+    #- Womit.qmd
+    #- Wer.qmd
+    - Traeger.qmd
+    - Maerkte.qmd
+    - Poloek.qmd
+    - Wettbewerb.qmd
+    - Marktversagen.qmd
+    - Umverteilung.qmd
+    - Handel.qmd
+    - Anwendungsfaelle.qmd
     - Literatur.qmd
     #- Uebungsfragen.qmd
 

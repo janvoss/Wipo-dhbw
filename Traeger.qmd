@@ -1,0 +1,438 @@
+# Träger der Wirtschaftspolitik
+
+```{python}
+#| output: false
+
+#from IPython.display import SVG, display
+import graphviz
+
+
+def build_policy_actors_graph() -> graphviz.Digraph:
+    dot = graphviz.Digraph(
+        name="Traeger_und_Akteure_Wirtschaftspolitik",
+        format="svg",
+        engine="dot",
+    )
+
+    # Globale Layout- und Stilattribute
+    dot.attr(
+        rankdir="TD",
+       # splines="ortho",
+        nodesep="0.35",
+        ranksep="0.75",
+        pad="0.4",
+        fontname="Helvetica, Arial, sans-serif",
+        bgcolor="#FFFFFF",
+    )
+    dot.attr(
+        "node",
+        shape="box",
+        style="rounded,filled",
+        fontname="Helvetica, Arial, sans-serif",
+        fontsize="10.5",
+        margin="0.16,0.10",
+        penwidth="1.4",
+        color="#334155",
+        fillcolor="#F8FAFC",
+    )
+    dot.attr(
+        "edge",
+        fontname="Helvetica, Arial, sans-serif",
+        fontsize="9.5",
+        color="#64748B",
+        penwidth="1.3",
+    )
+
+    # Systemrahmen: Funktion, Marktlogik & Prinzipal-Agenten
+    dot.node(
+        "systemrahmen",
+        label=(
+            "Träger & Akteure der Wirtschaftspolitik\n"
+            "Aufgaben: Marktordnung, Marktversagen\n"
+            "(Allokation, Distribution, Stabilisierung),\n"
+            "gesamtwirtschaftliches Gleichgewicht\n"
+            "Struktur: Nachfrager (Bürger, Verbände) vs.\n"
+            "Anbieter (Politik, Bürokratie) · Prinzipal-Agenten"
+        ),
+        shape="folder",
+        fillcolor="#E2E8F0",
+        color="#0F172A",
+        penwidth="2.0",
+        fontsize="11.5",
+    )
+
+    # Cluster 1: Föderale Gebietskörperschaften (national)
+    with dot.subgraph(name="cluster_foederal") as c:
+        c.attr(
+            label="1. Nationale Gebietskörperschaften (Föderalismus)",
+            style="rounded,filled",
+            fillcolor="#EFF6FF",
+            color="#2563EB",
+            penwidth="1.5",
+            fontcolor="#1E3A8A",
+        )
+        c.node(
+            "akt_bund",
+            label=(
+                "Bund:\n"
+                "• Übergeordnete Gesetzgebung & Wirtschaftsverfassung\n"
+                "• Ordnungspolitik sowie Grundlinien von Finanz-,\n"
+                "  Wirtschafts-, Arbeits- & Sozialpolitik"
+            ),
+            fillcolor="#DBEAFE",
+            color="#1D4ED8",
+            penwidth="1.6",
+        )
+        c.node(
+            "akt_laender",
+            label=(
+                "Bundesländer:\n"
+                "• Gesetzesvollzug & eigene Kompetenzen (Schule/\n"
+                "  Hochschule, Polizei, Regionalstruktur, Gründung)\n"
+                "• Bundesrat: Veto bei finanziellen Länderwirkungen"
+            ),
+            fillcolor="#FFFFFF",
+            color="#3B82F6",
+        )
+        c.node(
+            "akt_kommunen",
+            label=(
+                "Kommunen:\n"
+                "• Lokale Infrastruktur, Bau- & Verkehrsinvestitionen,\n"
+                "  örtliche Wohlfahrtspflege\n"
+                "• Übertragene Pflichtaufgaben (z. B. Sozialhilfe)"
+            ),
+            fillcolor="#FFFFFF",
+            color="#3B82F6",
+        )
+        c.edge("akt_bund", "akt_laender", label="Vollzug & Bundesrat")
+        c.edge("akt_laender", "akt_kommunen", label="Lokale Ebene")
+
+    # Cluster 2: Supranational & unabhängige Institutionen
+    with dot.subgraph(name="cluster_supra_unabhaengig") as c:
+        c.attr(
+            label="2. Supranational & Unabhängige Institutionen",
+            style="rounded,filled",
+            fillcolor="#F0FDF4",
+            color="#16A34A",
+            penwidth="1.5",
+            fontcolor="#14532D",
+        )
+        c.node(
+            "akt_supra",
+            label=(
+                "Supranationale & internationale Ebene:\n"
+                "• EU-Kommission: Binnenmarkt, Beihilfenkontrolle,\n"
+                "  Wettbewerbs- & Handelspolitik\n"
+                "• Internat. Organisationen (z. B. WTO): Handelsregeln\n"
+                "  & Streitbeilegung"
+            ),
+            fillcolor="#DCFCE7",
+            color="#15803D",
+            penwidth="1.6",
+        )
+        c.node(
+            "akt_nichtmajoritaer",
+            label=(
+                "Nichtmajoritäre Institutionen (Schutz vor\n"
+                "Wiederwahldruck / politischen Anreizen):\n"
+                "• EZB: autonome Preisniveaustabilität\n"
+                "• Bundesverfassungsgericht: Verfassungsgrenzen"
+            ),
+            fillcolor="#FFFFFF",
+            color="#22C55E",
+        )
+        c.node(
+            "akt_aufsicht",
+            label=(
+                "Unabhängige Markt- & Sektoraufsicht:\n"
+                "• Bundeskartellamt: Kartellverbot & Fusionskontrolle\n"
+                "• Bundesnetzagentur: netzgebundene Versorgung"
+            ),
+            fillcolor="#FFFFFF",
+            color="#22C55E",
+        )
+        c.edge("akt_supra", "akt_nichtmajoritaer", label="Rahmen & Autonomie")
+        c.edge("akt_nichtmajoritaer", "akt_aufsicht", label="Marktaufsicht")
+
+    # Cluster 3: Gesellschaftliche, intermediäre & wissenschaftliche Akteure
+    with dot.subgraph(name="cluster_gesellschaft_beratung") as c:
+        c.attr(
+            label="3. Gesellschaft, Verbände & Wissenschaft",
+            style="rounded,filled",
+            fillcolor="#FFFBEB",
+            color="#D97706",
+            penwidth="1.5",
+            fontcolor="#78350F",
+        )
+        c.node(
+            "akt_tarif_verbaende",
+            label=(
+                "Tarifparteien & Verbände:\n"
+                "• Gewerkschaften & Arbeitgeberverbände: Tarifautonomie\n"
+                "  (Löhne, Arbeitsbedingungen, Lohnsumme/Kosten)\n"
+                "• Wirtschafts-/Sozialverbände: Interessenartikulation"
+            ),
+            fillcolor="#FEF3C7",
+            color="#B45309",
+            penwidth="1.6",
+        )
+        c.node(
+            "akt_sozial_traeger",
+            label=(
+                "Umsetzung der Sozialpolitik:\n"
+                "• Selbstverwaltete Sozialversicherungsträger\n"
+                "  (Krankheit, Alter, Pflege, Arbeitslosigkeit)\n"
+                "• Wohlfahrtsverbände (Nonprofit) & private Betriebe"
+            ),
+            fillcolor="#FFFFFF",
+            color="#F59E0B",
+        )
+        c.node(
+            "akt_wissenschaft",
+            label=(
+                "Wissenschaftliche Politikberatung:\n"
+                "• Wissenschaftliche Beiräte & Sachverständigenrat\n"
+                "• Wirtschaftsforschungsinstitute (Analysen, Prognosen)"
+            ),
+            fillcolor="#FFFFFF",
+            color="#F59E0B",
+        )
+        c.edge("akt_tarif_verbaende", "akt_sozial_traeger", label="Sozialpartner & Träger")
+        c.edge("akt_sozial_traeger", "akt_wissenschaft", label="Evidenz & Prognosen")
+
+    # Verbindungen vom Systemrahmen zu den drei Akteursgruppen
+    dot.edge("systemrahmen", "akt_bund", color="#1D4ED8", penwidth="1.6")
+    dot.edge("systemrahmen", "akt_supra", color="#15803D", penwidth="1.6")
+    dot.edge("systemrahmen", "akt_tarif_verbaende", color="#B45309", penwidth="1.6")
+
+    # Querverbindungen (Interessen, Aufsicht & Beratung)
+    dot.edge(
+        "akt_tarif_verbaende",
+        "akt_bund",
+        style="dashed",
+        color="#7E22CE",
+        xlabel="Lobbying & Tarif",
+        constraint="false"
+    )
+    dot.edge(
+        "akt_wissenschaft",
+        "akt_bund",
+        style="dashed",
+        color="#7E22CE",
+        xlabel="Gutachten",
+        constraint="false"
+    )
+
+    return dot
+
+
+if __name__ == "__main__":
+    output_basename = "traeger_akteure_wirtschaftspolitik"
+    svg_path = f"{output_basename}.svg"
+
+    graph = build_policy_actors_graph()
+
+    # Als SVG-Datei speichern (erzeugt 'traeger_akteure_wirtschaftspolitik.svg')
+    graph.render(filename=output_basename, format="svg", cleanup=True)
+
+    # In IPython / Jupyter direkt anzeigen
+#    display(SVG(filename=svg_path))
+#    print(f"SVG erfolgreich gespeichert unter: {svg_path}")
+```
+
+
+![Träger der Wirtschaftspolitik](traeger_akteure_wirtschaftspolitik.svg)
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Graph-Objekt initialisieren
+dot = graphviz.Digraph(
+    "NPO_Politikversagen",
+    comment="Neue Politische Ökonomie - Prinzipal-Agenten-Kette und Politikversagen",
+    format="svg",
+)
+
+# Globale Attribute für sauberes Layout
+dot.attr(
+    rankdir="TB",
+    nodesep="0.7",
+    ranksep="0.9",
+    fontname="Arial",
+    fontsize="11",
+)
+dot.attr(
+    "node",
+    shape="box",
+    style="filled,rounded",
+    fontname="Arial",
+    margin="0.2,0.15",
+)
+dot.attr("edge", fontname="Arial", fontsize="9")
+
+# ==========================================
+# CLUSTER 1: NACHFRAGERSEITE
+# ==========================================
+with dot.subgraph(name="cluster_demand") as c:
+    c.attr(
+        label="NACHFRAGERSEITE POLITISCHER LEISTUNGEN",
+        style="filled,dashed",
+        color="#2C3E50",
+        fillcolor="#EBF5FB",
+        fontname="Arial-Bold",
+        fontsize="12",
+    )
+
+    c.node(
+        "waehler",
+        "Unorganisierte Bürger / Wähler\n"
+        "-----------------------------------\n"
+        "• Ziel: Nutzenmaximierung\n"
+        "  (Öffentl. Leistungen - Steuerlast)\n"
+        "• Rolle: Prinzipal (unterste Ebene)\n"
+        "• Problem: Rationale Ignoranz & Streuung",
+        fillcolor="#D4E6F1",
+        color="#2980B9",
+    )
+
+    c.node(
+        "verbande",
+        "Organisierte Interessengruppen / Verbände\n"
+        "-----------------------------------\n"
+        "• Ziel: Partikularinteressen\n"
+        "  (Sondergüter, Subventionen, Renten)\n"
+        "• Ressourcen: Fachexpertise, Spenden, Stimmen",
+        fillcolor="#A9CCE3",
+        color="#2471A3",
+    )
+
+# ==========================================
+# CLUSTER 2: ANBIETERSEITE
+# ==========================================
+with dot.subgraph(name="cluster_supply") as c:
+    c.attr(
+        label="ANBIETERSEITE POLITISCHER LEISTUNGEN (STAAT)",
+        style="filled,dashed",
+        color="#2C3E50",
+        fillcolor="#FDEDEC",
+        fontname="Arial-Bold",
+        fontsize="12",
+    )
+
+    c.node(
+        "politiker",
+        "Politiker / Regierung (Legislative)\n"
+        "-----------------------------------\n"
+        "• Ziel: Wiederwahl, Macht, Prestige, Budget\n"
+        "• Rolle: Agent (der Wähler) & Prinzipal (der Verwaltung)\n"
+        "• Problem: Informationsmangel bei Fachfragen",
+        fillcolor="#F5B7B1",
+        color="#C0392B",
+    )
+
+    c.node(
+        "buerokratie",
+        "Staatliche Verwaltung / Bürokratie (Exekutive)\n"
+        "-----------------------------------\n"
+        "• Ziel: Budgetmaximierung, Einfluss, Aufstieg\n"
+        "• Rolle: Agent (der Politiker)\n"
+        "• Vorteil: Monopolistisches Durchführungswissen",
+        fillcolor="#F1948A",
+        color="#A93226",
+    )
+
+# ==========================================
+# ERGEBNIS / SYSTEMOUTCOME
+# ==========================================
+dot.node(
+    "politikversagen",
+    "ERGEBNIS: POLITIKVERSAGEN\n"
+    "===================================\n"
+    "• Verzerrte Aggregation des Wählerwillens\n"
+    "• Besserstellung organisierter Partikularinteressen\n"
+    "• Lastenüberwälzung auf unorganisierte Bürger",
+    shape="box",
+    style="filled,bold",
+    fillcolor="#F9E79F",
+    color="#D4AC0D",
+    fontsize="11",
+    fontname="Arial-Bold",
+)
+
+# ==========================================
+# BEZIEHUNGEN & VERBINDUNGEN (EDGES)
+# ==========================================
+
+# 1. Prinzipal-Agenten-Kette (Hauptstrang)
+dot.edge(
+    "waehler",
+    "politiker",
+    label=" 1. Prinzipal-Agent-Beziehung (Wahlmechanismus)\n"
+    "   • Auftrag: Präferenzkonforme Politik\n"
+    "   • Asymmetrie: Hidden Action & Opportunismus",
+    color="#1B4F72",
+    penwidth="2.0",
+)
+
+dot.edge(
+    "politiker",
+    "buerokratie",
+    label=" 2. Prinzipal-Agent-Beziehung (Gesetzesvollzug)\n"
+    "   • Auftrag: Konkrete Umsetzung\n"
+    "   • Asymmetrie: Informationsvorsprung der Bürokratie",
+    color="#1B4F72",
+    penwidth="2.0",
+)
+
+# 2. Konkurrenz auf Nachfragerseite
+dot.edge(
+    "waehler",
+    "verbande",
+    label="Konkurrenz um öffentliche Ressourcen\n(Kostenüberwälzung)",
+    dir="both",
+    style="dotted",
+    color="#7F8C8D",
+    penwidth="1.2",
+)
+
+# 3. Verzerrung durch Interessengruppen (Tauschgeschäfte)
+dot.edge(
+    "verbande",
+    "politiker",
+    label="Verzerrung der PA-Kette (Tauschgeschäft):\n"
+    "• Bietet: Expertise, Wahlkampfspenden, Stimmen\n"
+    "• Verlangt: Sondervergünstigungen & Renten",
+    color="#7D3C98",
+    penwidth="1.8",
+)
+
+dot.edge(
+    "verbande",
+    "buerokratie",
+    label="Einfluss auf Verwaltung:\n"
+    "• Unterstützung bei Budgetausweitung\n"
+    "• Anreiz: Lukrative Folgeanstellungen",
+    color="#7D3C98",
+    style="dashed",
+    penwidth="1.5",
+)
+
+# 4. Hinführung zum Politikversagen
+dot.edge("politiker", "politikversagen", style="dotted", color="#D4AC0D")
+dot.edge("buerokratie", "politikversagen", style="dotted", color="#D4AC0D")
+dot.edge("verbande", "politikversagen", style="dotted", color="#D4AC0D")
+
+# ==========================================
+# AUSGABE & SPEICHERUNG
+# ==========================================
+
+# Als SVG speichern (erzeugt 'npo_politikversagen_modell.svg')
+file_path = dot.render(
+    filename="npo_politikversagen_modell", format="svg", cleanup=True
+)
+```
+![Verzerrungen im politischen Prozess](npo_politikversagen_modell.svg)
