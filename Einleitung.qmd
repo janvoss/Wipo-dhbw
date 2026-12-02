@@ -285,6 +285,8 @@ ggplot(aes(x = date, y = index, color= country)) +
 
 ### Polarisierung
 
+
+
 ![Index der politischen Polarisierung](Polarisierung.png)
 
 
