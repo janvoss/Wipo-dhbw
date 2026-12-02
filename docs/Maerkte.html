@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>maerkte – Einführung in die Wirtschaftspolitik und Außenwirtschaft</title>
+<title>3&nbsp; Effiziente Allokation auf Märkten – Einführung in die Wirtschaftspolitik und Außenwirtschaft</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Literatur.html" rel="next">
-<link href="./Wer.html" rel="prev">
+<link href="./Wettbewerb.html" rel="next">
+<link href="./Traeger.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -76,10 +111,39 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -88,7 +152,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Maerkte.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Maerkte.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Maerkte.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Effiziente Allokation auf Märkten</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -130,20 +194,50 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Womit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Womit befasst sich die Wirtschaftspolitik</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./Wer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Wer ist an Wirtschaftspolitik beteiligt?</span></span></a>
+  <a href="./Traeger.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Träger der Wirtschaftspolitik</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Maerkte.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Maerkte.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Effiziente Allokation auf Märkten</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Wettbewerb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wettbewerb</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Marktversagen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Marktversagen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Umverteilung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Umverteilung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Poloek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ökonomische Theorie der Politik</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Handel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Internationaler Handel</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Anwendungsfaelle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Anwendungsfälle</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -157,15 +251,311 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Überblick</h2>
+   
+  <ul>
+  <li><a href="#was-bedeutet-effizienz" id="toc-was-bedeutet-effizienz" class="nav-link active" data-scroll-target="#was-bedeutet-effizienz"><span class="header-section-number">3.1</span> Was bedeutet Effizienz?</a></li>
+  <li><a href="#märkte-und-effizienz" id="toc-märkte-und-effizienz" class="nav-link" data-scroll-target="#märkte-und-effizienz"><span class="header-section-number">3.2</span> Märkte und Effizienz</a>
+  <ul class="collapse">
+  <li><a href="#effizienz-unter-vollkommenem-wettbewerb" id="toc-effizienz-unter-vollkommenem-wettbewerb" class="nav-link" data-scroll-target="#effizienz-unter-vollkommenem-wettbewerb"><span class="header-section-number">3.2.1</span> Effizienz unter vollkommenem Wettbewerb</a></li>
+  <li><a href="#ineffizienz-eines-monopols" id="toc-ineffizienz-eines-monopols" class="nav-link" data-scroll-target="#ineffizienz-eines-monopols"><span class="header-section-number">3.2.2</span> Ineffizienz eines Monopols</a></li>
+  <li><a href="#effizienzsteigerung-durch-mehr-wettbewerb" id="toc-effizienzsteigerung-durch-mehr-wettbewerb" class="nav-link" data-scroll-target="#effizienzsteigerung-durch-mehr-wettbewerb"><span class="header-section-number">3.2.3</span> Effizienzsteigerung durch mehr Wettbewerb</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Effiziente Allokation auf Märkten</span></h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<section id="was-bedeutet-effizienz" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="was-bedeutet-effizienz"><span class="header-section-number">3.1</span> Was bedeutet Effizienz?</h2>
+<hr>
+<p>Eine <strong>Pareto-Verbesserung</strong> liegt vor, wenn es möglich ist, den Nutzen mindestens eines Individuums zu steigern, ohne gleichzeitig den Nutzen eines anderen Individuums senken zu müssen.</p>
+<p>Wenn keine Pareto-Verbesserungen mehr möglich sind, liegt <strong>Pareto-Effizienz</strong> vor.</p>
+<hr>
+<p>Für die folgende Edgeworth-Box ist angenommen, dass beide Individuen (<span class="math inline">\(i=A, B\)</span>) die folgende Nutzenfunktion aufweisen <span class="math display">\[u^i(x_1^i, x_2^i)={x_1^i}^\alpha \times {x_2^i}^{1-\alpha}\]</span></p>
+<p>Insgesamt stehen je 10 Einheitern der Güter <span class="math inline">\(x_1\)</span> und <span class="math inline">\(x_2\)</span> zur Verfügung, die vollständig auf beide Individuen aufgeteilt sind.</p>
+<p><a href="https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAGwEsAjAJykYE8AKAZwAtaJWAlAB0IIgMQACALQyJARgwSAqgElpMkQFdaEgDxSJAM2raAJgAUoAczjsREiaVqlqcSxDjU7YAKKmbAO5EjKTcUgBCRAAeQmACuPYSnLSmcPQsADJQrESapHYQDg7JqemM7p4FRUWcdKmMKhCoed5Q1KjcUAD6AIKxuBKxPe2dEj0S7ADiefICiP0SAAwYiwCsA8sAnOtLGADMGyur8YnVtSlwDU0tsW0d3eELQyNQEuET06Sz83i7a4fbQ4ANkOaxOhWqEm4jHY4MhSTql0azXysQCcl6TzAPU0nE4pCgpFImggVgkn3kEx6cwWyzkA02GE2AwATCtDnI4ZDzvVkTcwAEWZjfkNcfjCcTSeSZiyqTTfnSGUyBgAOdm7TmnCRchwwKB8CpeVDUIikADyeRR3jg-jgQRC3HMJtIC24cFoVm4XwAvIMwEDFotUDFfgEUqEJL7YgGgyGBMIIQmE+J1AY2RIAMqXABul1TIk4Obz+iMJIIThI7D4KIGuVIKIEEhAiTrKIAJDbAsFQk7TXoDIwKPVe-lmxCHJJLMx4ORGFqABpdUh9ktyRYAbgkAE0lyuDGutVBxiXq3k23dOr1N1B3ifrqRzy8uo9xxJ0ceDKeH+ir2+WR+JC-NtBUxV8tUkAAxEkAGsKw8URXyUADDDLOD2CiAZBAkKIAD0jwkAAqCRWBw9g5CkI8E2qJRbwMFCIHLWhKww4jG1wm9COI0jyJvKiiiQrpOH7ZQenYd8BkFaktRowThJo9hF2XL4DHE7dd2Uv8pLA19JEmRgUiMAAfxgJAAaRIYlB0KLUomEwsAEd2GWRZ6QkRlNmZCRXFJUIMDrSMJAAFkDPiHFYOy4Ec5zXPczzvKsXz-N9YLFlCiQAC9emEutLnQzCBiQtLMvCLpmACbK8lyljWAGejGOYzDG3kxTTSkFidyUqRBDS8CJBHTM4GJVAtVQFh2D1EzfQIdgdh2QKBmONLjVNdgADkegGKI6Bgb1psWXAWtIeJiO23anNwDrTWOraoHob04CiVBBzxJiIHQ4A5AAXRw6lMOoW77se57kmY4AWW+37BlfSE9T4b1Yj8LsHQiaIFigThUG9VyoCiOBOG9CCegyDMfDSnHaE4MiBGvKIKfYFlqYkeholhLVeoAFSgXECG4OgIELD4iGoVIPAkCDqAAE55uA0r1ThoOE9hMvGAA+X0BM4RsADIJmK0qoHKtXlBKzWtVoPUbDy4iBjl6CBmIagzvWgZGCsegyMOFV5qWQ5AvjAYoFMUxvXZrAlFJtmdIkTnSQoJw7hg8gJBJUwJFW2hcy5oT6EuOAefgrUCVjhjWC6WzV0QTZC6gYuCFL8KS3YCYeOpAibwIw6CKLmwS7L7UJAAegmCQjwIsiKPCAQO-UiQAGoJhvCjW+7ig677nqo4ACVoPNRpey4vlMHeJAAWWsHfEAkAB1WgTJzwd84oCQj7gCQfHnHpTPZnxVr6iXGGloUQwxkxjJwgKnd4Ndn5P3CJcQy0ISRWAxonCgWpXC5moJwLKJYkLsBXr3Fi+C16CDQXADBWDaLGwUjPAwRDS7tRoY4GuPdiEb2qJIRoR9DCGFzhAdK0FNCMFzIUdK7pH7WVfMQMguQYTVQGMrAOQcQ5hx8AMUwZV-o50wQTImJN7ZC3hmAfEcBPD0BMHABY1AAjB2WCqAY6DPD4wcZg3oaUpHLkEVbGqGVnz6wCIo4Oodw5qI0bdRxOjiaqIkA7Qxhhb5pH0gQaCljrHelsfYsh4TnEULYUUSQGYCQhCkJw2g3DeH8MEcIiYR8klQhzMEGw3AiA5wgG4iyMivHyN6Bk8h3oNYBOUcE6JBjYimBYNBMxmgLG-CscHA4z9QlaPxoTSJbTpGeLkT4kqZUenhJkpwAZQSokxNGeMwcpgUlzJCQbTR4SVkk1yROMyFlmCwQEUI1+phBE80aUODKYjuAF0kQQPuJYHLnQkIdDkbiQUNwME3celE27hGnkpAiBAQW2UbEPJuo9EWT1RX2ee7BF5IoxevNBfA8bsHJSxcl3jZnehZPox2sQzFQCSbER5kgY493ju0FBI9NCGGgSZcyZBXmkHebmCQ7o+EAvghMTgPMAgsFEX1FBoVJCoCIHwUglM6FlwGIa7xqAeZYxBMM1lYB2Wct+AQB6WMMAM0juwsYYoCREkQcgiAsEJhWEYIZUWWAubkCWrqsglNVKSQGGa7gWNPJanhFa2JwQ8akADSY0Q9rHUuu0m6rMAjwH-1fj0HmhZCjsHMJcTgJA3hk1ppTeZhI0mIDXPYsJ2i1yIH2lajA5N8axDiYOJgtA7Wy3IFEfID0np4xBm9KIH1vqTwGCUOA3p5l83XWyHYJywDDoSWO5JcRDyNvYN7Ftiw229tuV2q9vaHb9sbbE+Jo7x1ahgJO6dQM52vXeuDHCK6kgXG9N7LdTKMC7pGfu19iTj18QAL4JgQyIAsvB+A9HQOwbQq6iyMATGABDn0gA">Interaktive Edgeworth-Box</a></p>
+</section>
+<section id="märkte-und-effizienz" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="märkte-und-effizienz"><span class="header-section-number">3.2</span> Märkte und Effizienz</h2>
+<section id="effizienz-unter-vollkommenem-wettbewerb" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="effizienz-unter-vollkommenem-wettbewerb"><span class="header-section-number">3.2.1</span> Effizienz unter vollkommenem Wettbewerb</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Identische Modellparameter wie im Monopol-Plot</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">100</span>   <span class="co"># Zahlungsbereitschaft bei Menge 0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fl">1.0</span>   <span class="co"># Steigung (Betrag) der Nachfragekurve</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="dv">20</span>    <span class="co"># Grenzkosten (= Angebotskurve) bei Menge 0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fl">0.5</span>   <span class="co"># Steigung der Grenzkosten- / Angebotskurve</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Marktgleichgewicht berechnen: Nachfrage p(x*) = Angebot GK(x*)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>x_opt <span class="ot">&lt;-</span> (a <span class="sc">-</span> c) <span class="sc">/</span> (b <span class="sc">+</span> d)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>p_opt <span class="ot">&lt;-</span> a <span class="sc">-</span> b <span class="sc">*</span> x_opt</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Wohlfahrtsmaße im Gleichgewicht</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>kr <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> (a <span class="sc">-</span> p_opt) <span class="sc">*</span> x_opt   <span class="co"># Konsumentenrente (KR)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>pr <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> (p_opt <span class="sc">-</span> c) <span class="sc">*</span> x_opt   <span class="co"># Produzentenrente (PR)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gw <span class="ot">&lt;-</span> kr <span class="sc">+</span> pr                     <span class="co"># Gesamte Wohlfahrt (Effizienzverlust = 0)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="fu">sprintf</span>(<span class="st">"Vollkommene Konkurrenz: x* = %.2f, p* = %.2f | KR = %.2f, PR = %.2f | Gesamtwohlfahrt = %.2f"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>                x_opt, p_opt, kr, pr, gw))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Kurvendaten erzeugen</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>max_x <span class="ot">&lt;-</span> <span class="fu">ceiling</span>((a <span class="sc">/</span> b) <span class="sc">*</span> <span class="fl">1.05</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>df_curves <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, max_x, <span class="at">length.out =</span> <span class="dv">400</span>))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>df_curves<span class="sc">$</span>p  <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, a <span class="sc">-</span> b <span class="sc">*</span> df_curves<span class="sc">$</span>x)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>df_curves<span class="sc">$</span>gk <span class="ot">&lt;-</span> c <span class="sc">+</span> d <span class="sc">*</span> df_curves<span class="sc">$</span>x</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Polygon für Konsumentenrente (KR): zwischen Nachfragekurve und p*</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>df_kr <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, x_opt, <span class="dv">0</span>),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(a, p_opt, p_opt)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Polygon für Produzentenrente (PR): zwischen p* und Angebots-/Grenzkostenkurve</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>df_pr <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, x_opt, <span class="dv">0</span>),</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(p_opt, p_opt, c)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Plot erstellen</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Konsumentenrente (KR) einfärben</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> df_kr, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"#3B82F6"</span>, <span class="at">alpha =</span> <span class="fl">0.22</span>, <span class="at">color =</span> <span class="st">"#1D4ED8"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Produzentenrente (PR) einfärben</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> df_pr, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"#10B981"</span>, <span class="at">alpha =</span> <span class="fl">0.22</span>, <span class="at">color =</span> <span class="st">"#047857"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Kurven zeichnen (GE entfällt, da Preisnehmerverhalten: p = GE = GK)</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_curves, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> p, <span class="at">color =</span> <span class="st">"Nachfrage (p)"</span>), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_curves, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> gk, <span class="at">color =</span> <span class="st">"Angebot (GK)"</span>), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Hilfslinien für Gleichgewichtsmenge und -preis</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_opt, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> x_opt, <span class="at">yend =</span> p_opt),</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> p_opt, <span class="at">xend =</span> x_opt, <span class="at">yend =</span> p_opt),</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gleichgewichtspunkt</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_opt, <span class="at">y =</span> p_opt), <span class="at">color =</span> <span class="st">"#111827"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Beschriftung der Renten</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"label"</span>,</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>           <span class="at">x =</span> x_opt <span class="sc">*</span> <span class="fl">0.35</span>,</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> p_opt <span class="sc">+</span> (a <span class="sc">-</span> p_opt) <span class="sc">*</span> <span class="fl">0.35</span>,</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"Konsumentenrente</span><span class="sc">\n</span><span class="st">(KR)"</span>, kr),</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="st">"#EFF6FF"</span>, <span class="at">color =</span> <span class="st">"#1E40AF"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"label"</span>,</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>           <span class="at">x =</span> x_opt <span class="sc">*</span> <span class="fl">0.35</span>,</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> c <span class="sc">+</span> (p_opt <span class="sc">-</span> c) <span class="sc">*</span> <span class="fl">0.65</span>,</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"Produzentenrente</span><span class="sc">\n</span><span class="st">(PR)"</span>, pr),</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="st">"#ECFDF5"</span>, <span class="at">color =</span> <span class="st">"#065F46"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Achsenbeschriftungen auf den Achsen</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(x_opt),</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="fu">expression</span>(x<span class="sc">^</span><span class="st">"*"</span>)),</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="dv">0</span>)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(c, p_opt),</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="fu">expression</span>(<span class="fu">GK</span>(<span class="dv">0</span>)), <span class="fu">expression</span>(p<span class="sc">^</span><span class="st">"*"</span>)),</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, a <span class="sc">*</span> <span class="fl">1.05</span>),</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="dv">0</span>)</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Kurven"</span>,</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Nachfrage (p)"</span> <span class="ot">=</span> <span class="st">"#1D4ED8"</span>,</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Angebot (GK)"</span> <span class="ot">=</span> <span class="st">"#047857"</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Preis-Mengen-Diagramm bei vollkommener Konkurrenz"</span>,</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Gleichgewicht bei p* = GK(x*): Maximale Gesamtwohlfahrt, kein Effizienzverlust (DWL = 0)"</span>,</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Menge (x)"</span>,</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Preis / Kosten (p)"</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>),</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"top"</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Maerkte_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Effiziente Allokation unter vollkommenem Wettbewerb</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ineffizienz-eines-monopols" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="ineffizienz-eines-monopols"><span class="header-section-number">3.2.2</span> Ineffizienz eines Monopols</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Modellparameter (bei Bedarf anpassen)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">100</span>   <span class="co"># Zahlungsbereitschaft bei Menge 0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fl">1.0</span>   <span class="co"># Steigung (Betrag) der Nachfragekurve</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="dv">20</span>    <span class="co"># Grenzkosten bei Menge 0</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fl">0.5</span>   <span class="co"># Steigung der Grenzkostenkurve</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Analytische Schnittpunkte berechnen</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Monopol: GE(x_M) = GK(x_M)  =&gt;  a - 2b*x_M = c + d*x_M</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>x_m <span class="ot">&lt;-</span> (a <span class="sc">-</span> c) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b <span class="sc">+</span> d)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>p_m <span class="ot">&lt;-</span> a <span class="sc">-</span> b <span class="sc">*</span> x_m</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>gk_m <span class="ot">&lt;-</span> c <span class="sc">+</span> d <span class="sc">*</span> x_m</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Wohlfahrtsoptimum (vollkommene Konkurrenz): p(x_opt) = GK(x_opt)</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>x_opt <span class="ot">&lt;-</span> (a <span class="sc">-</span> c) <span class="sc">/</span> (b <span class="sc">+</span> d)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>p_opt <span class="ot">&lt;-</span> a <span class="sc">-</span> b <span class="sc">*</span> x_opt</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Effizienzverlust (Fläche des Dreiecks)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>dwl <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> (p_m <span class="sc">-</span> gk_m) <span class="sc">*</span> (x_opt <span class="sc">-</span> x_m)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="fu">sprintf</span>(<span class="st">"Monopol: x_M = %.2f, p_M = %.2f | Optimum: x* = %.2f, p* = %.2f | Effizienzverlust = %.2f"</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                x_m, p_m, x_opt, p_opt, dwl))</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Kurvendaten erzeugen</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>max_x <span class="ot">&lt;-</span> <span class="fu">ceiling</span>((a <span class="sc">/</span> b) <span class="sc">*</span> <span class="fl">1.05</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>df_curves <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, max_x, <span class="at">length.out =</span> <span class="dv">400</span>))</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>df_curves<span class="sc">$</span>p  <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, a <span class="sc">-</span> b <span class="sc">*</span> df_curves<span class="sc">$</span>x)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>df_curves<span class="sc">$</span>ge <span class="ot">&lt;-</span> a <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> b <span class="sc">*</span> df_curves<span class="sc">$</span>x</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>df_curves<span class="sc">$</span>gk <span class="ot">&lt;-</span> c <span class="sc">+</span> d <span class="sc">*</span> df_curves<span class="sc">$</span>x</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Polygon für den Effizienzverlust (Deadweight Loss)</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Eckpunkte: (x_m, p(x_m)) -&gt; (x_opt, p(x_opt) = GK(x_opt)) -&gt; (x_m, GK(x_m))</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>df_dwl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(x_m, x_opt, x_m),</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(p_m, p_opt, gk_m)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional: Polygon für Monopolgewinn (zur Orientierung)</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>df_profit <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, x_m, x_m, <span class="dv">0</span>),</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(gk_m, gk_m, p_m, p_m)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Plot erstellen</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Monopolgewinn dezent hinterlegen</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> df_profit, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y),</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"#3B82F6"</span>, <span class="at">alpha =</span> <span class="fl">0.12</span>) <span class="sc">+</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Effizienzverlust deutlich markieren</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> df_dwl, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y),</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"#EF4444"</span>, <span class="at">alpha =</span> <span class="fl">0.45</span>, <span class="at">color =</span> <span class="st">"#B91C1C"</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Kurven zeichnen</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_curves, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> p, <span class="at">color =</span> <span class="st">"Nachfrage (p)"</span>), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">subset</span>(df_curves, ge <span class="sc">&gt;=</span> <span class="dv">0</span>), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> ge, <span class="at">color =</span> <span class="st">"Grenzerlös (GE)"</span>),</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>            <span class="at">linewidth =</span> <span class="fl">1.1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df_curves, <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> gk, <span class="at">color =</span> <span class="st">"Grenzkosten (GK)"</span>), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Hilfslinien für Monopolmenge und -preis</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_m, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> x_m, <span class="at">yend =</span> p_m),</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> p_m, <span class="at">xend =</span> x_m, <span class="at">yend =</span> p_m),</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Hilfslinien für wohlfahrtsoptimale Menge und Preis</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_opt, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">xend =</span> x_opt, <span class="at">yend =</span> p_opt),</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> p_opt, <span class="at">xend =</span> x_opt, <span class="at">yend =</span> p_opt),</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"grey35"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Markante Punkte</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_m, <span class="at">y =</span> p_m), <span class="at">color =</span> <span class="st">"#111827"</span>, <span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_m, <span class="at">y =</span> gk_m), <span class="at">color =</span> <span class="st">"#111827"</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> x_opt, <span class="at">y =</span> p_opt), <span class="at">color =</span> <span class="st">"#111827"</span>, <span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Beschriftung des Effizienzverlusts</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"label"</span>,</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>           <span class="at">x =</span> <span class="fu">mean</span>(<span class="fu">c</span>(x_m, x_opt)) <span class="sc">+</span> <span class="fl">1.5</span>,</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> <span class="fu">mean</span>(<span class="fu">c</span>(p_m, p_opt, gk_m)),</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"Effizienzverlust</span><span class="sc">\n</span><span class="st">(DWL = %.1f)"</span>, dwl),</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="st">"#FEF2F2"</span>, <span class="at">color =</span> <span class="st">"#991B1B"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Achsenbeschriftungen auf den Achsen</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(x_m, x_opt),</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="fu">expression</span>(x[M]), <span class="fu">expression</span>(x<span class="sc">^</span><span class="st">"*"</span>)),</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="dv">0</span>)</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(gk_m, p_opt, p_m),</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="fu">expression</span>(<span class="fu">GK</span>(x[M])), <span class="fu">expression</span>(p<span class="sc">^</span><span class="st">"*"</span>), <span class="fu">expression</span>(p[M])),</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, a <span class="sc">*</span> <span class="fl">1.05</span>),</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="dv">0</span>)</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Kurven"</span>,</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Nachfrage (p)"</span> <span class="ot">=</span> <span class="st">"#1D4ED8"</span>,</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Grenzerlös (GE)"</span> <span class="ot">=</span> <span class="st">"#D97706"</span>,</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Grenzkosten (GK)"</span> <span class="ot">=</span> <span class="st">"#047857"</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Preis-Mengen-Diagramm im Monopol mit Effizienzverlust"</span>,</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Monopolist verknappt die Menge (x_M &lt; x*) und setzt einen höheren Preis (p_M &gt; p*)"</span>,</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Menge (x)"</span>,</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Preis / Kosten / Erlös (p)"</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.line =</span> <span class="fu">element_line</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>),</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"top"</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Maerkte_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Ineffizienz des Monopols</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="effizienzsteigerung-durch-mehr-wettbewerb" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="effizienzsteigerung-durch-mehr-wettbewerb"><span class="header-section-number">3.2.3</span> Effizienzsteigerung durch mehr Wettbewerb</h3>
+<p><a href="https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgAIBeRp5l1t9jzr7gHQjqy0AygAsAlhACetAILpEtAMJEArgCcIRUgFoA8gBsxAcyKoi+2jDGlhAFQCiASQDi9gHIARd7WdqKALwBrIgBncgg+Om5omNi49j4+QwAjNSg1SQAKEPEpAEpE-loPOAAzCWsxEloAEzg1WgAhChVSf3qiZPrS-QATghE4WkyAVUcCiBUxWgAebVoeqZqABSgjOEy+WlpSa304VYg4fU2wZXVNHQNjU3MFAFl0wJ1aADcQjFoRsnqjkXgICFUPUgXBnmJXkNMkJyMYKHUfABpApgPK4La0DEhMR1ZLpAAyUEkqlImwg2222Nx6UOxzJFIpAHccaQRAxaABmdHkhm0EQAFlOjzUzzCahUz3UPFR3N5tBChjqakcEFQrVOETwmJ5ct1FOlMgg-igIgsSq+Pw0cH+FGGEDyiGluG1etdlgk7IAjM6MW65TAoAAPdkAVgADD6dX6Ga8oPoVEN6LQAEyR6NysJwVBetG+-VR7YiNSZXMFvmC6XC56odKwODkNTS0sZxX1FVq0nSqBOl3phnS5ZqIjiZKVV6oPxiELDKAOnt5vtWclJ8NpvsUgPBpPJsMR3vrt5xhNe3drg+Z7Mr5u8hfy1vK1Xq6XJedl6PSmFwYwqCBGWr1Wg3CgAZSjSdZhmSOctVvaMl3ZMMMBDM9103UNkL7WN40TWhvX3dcL3gxDr37MsixLWVeQFU5EVCcIxQlUh1GGRF2RqWgACpaEDAB9MQAD1kxRYiKQVHE20fTswBqbiazSGBXwPbYDUBXY4D-c1fACYJM3JTIaig9D0zgpMENwmC-VQldDOjTDjxMxDrL9Aj7M9YSlNI4s3L5Y5UFsOBA0kgAJCRGS-EIFA8KBajEIZNKNbTwnlWF1l05wWO3DjakynixDRTE8HM3VpQnIgahUfwYrUGwACs4DqadvgbP4AVoMQYB8fYxAGdZmQGGxQogOEGjjacummYIVKgH5yTSjAmzzYS8wDCRaROW9mRqVl2QATgohk6AALVC6YPDENY5PgWgji6I4JCmpVb0WHEsCIRl6V1Yh4xgCBMgANmdVB9C0XRWg7U4AxFetliB0ge0GYwRBsJNpX5cNUEDJsvO2T6VG+v6AZhkHSDB6VyjUGBoa0OGvyMRH2RRtGMdRCY5S81JyNvW9DuO2h7DUdZkkGsIoC6fR9nJa6KC-aAIAessnpqF63vMnG8f+wq5VCsXVve9cqMrJ4GwFoWQiGAAyWgAHVh30UoTSqps9r7RGYH0ImSZQIwjCwOAQhUfRSBCea3z1FndSx2hVZ+9WQ91LX9B1jXdX1sBGt+a0ARCUEKvKEIBiGPnjanU3HaTuUXbd0GnzAMmYB9v2A6D1Ey4pMPWdvNvaDDiYJkiYoygqXZqnNIR6khNRtHxIgjDEQI+FNtRx9meZSh-Agh5+iQO2dEkOzyWgQAxDEBDgKBwUhJp6jgAZJl-f8GmcTrurgXrEZCUKqrgDE4AARymFI1BiFxsvWgfhgK7EhJkQ+UYopzFahJAAJN2KMyQQFb1aAgl8UY2JwPQaQBB0lZKwDzOSXBiCIhRjzHQc4GgtBXT0IYEwZgLBWBsJmOEstbRxSCLRW0mQ0rsmTJlNinEcqdxyiAqKAB6CCmVMjkgANQ4X3kooRnF9J5gABrcWFg0OB5JRG8TzKgHRpB0iSNoPMVBnFtG6LzFQnwL8JDklqrQAAYmIcmUAFB830AAN+nEuFQ04aI6WGCIrivEBKdxKuUUgvEQEmN0dlBJ8wImZBytEvMpAtBxhkkOOJICDG0FidYIxlCox0BooCXGFBwh+B+M6QcpVyp1IoA08gtAfxsWcL7WApBGQ2ztkWWGlTaCIkEPZEMciorzFQOxfeNj2J5gINOOBCFpmcUyLMkppj0iLNoLYsxjYxnLEmSUziSzLHCFxpdc0sZAEi3FuM3hulikRMyYJdkOSzH6HyUQOJxi1lzL2Q0GxoLrnvLkZ8zuPy8l+zUIDYJIDVm0CUagIOFT9q0AOsAgAavUIwT8RAKDxeYfQYReiyzhC8iAgR1ANP8MMfEbVrALAAD8NHJNoAAfF0o4stDADE7to4gMBsxwOkbQLBDITFiolfMMM9ixluM5dFIY9dSDQBAmBIY9VaDS3aPoAVFomoZwoOFLR3EtCDDUMCu01zXIpLEHmGQ3E-D2p2dYw51rWQgmVQyQwYRdYUgkUmHKzojnmKTFGtQAMIVJiSccwypT4nTETQUspYhnRwr+am75uS82ZtIE7bG04kyrIBuWkpIQc2Fp0eoJF1bc0NsRfGWtt5RVEHFeyLt4r43yvZHK7tqBS0+ptSCXtvrbW1tkO6327I3UeoWhiAAvmHY+DB4jbtYJujwjgZDOCwDIe49wcIPBkFgREthlj2CwEIW917HB4vsJund76mAYl3hgiGgQoYwxAQ0pUlNSTQIZLA+YeCkEAG5pVoMQckWDODIOIMIbWeSUYPUgN-v-MQqQgEwBLAGjcQZuKaJAZuTIHqEF9uzJxT0GBPRIRwmGTum5uIAE0KNBm2ZlBjYZmOelY8R7YgMtCZDcCMfE+JnSSek45Lihh2oVsyHudjmi8qSCU+yAgqnnTsY4xHRTIt6ZgF6SEfpQwpoCy0FLWgVZSAAnApkDTPYtMmeRmAQcYVaAyNCYlTIqAURjpIx6TzDngR2uBOfKEMgvZ+BnvUUgwXCqlBIKQDAy1lwpmdJ9TLUAwv5WSPoYCc8tQEH8vlwrDHUyFUDEGat0oXVakkA10zzXnTJFINITz+hg4kQZEYQBNR5FbkAlJmTV0evjfk5HcwpmhtEm2kqrUAdpvShCOYHE-X8zYoc9qkQoE1hfyjIYI4IRMi6b3FAKRkFcvbOdKx3L83PPUA5AAdne-YRoAAOHs+hGRsSTByTuDi4tDbUpVcg04HPWbgMkOh-DETaCELcvVAFyQePJhQB0tBljskyMmdiNQpH2nYpovMZ3faXb05YUjGn7t7kJ8I3z8COwIPtJldTeVPqmeoG4tx723G7n+4D9kIORO0DoI-L8z9X6BzOzFChgaJDU909R2NzoNegp57T6jSb9nOjW6ZmoWhyA1B7Lzzzi3JAchW0bsXSYGMhk7lTi7V2te+xozr+7+vQWe5CAgg3ag8rG886b0g5vLcvfyjbu3ougc4SIpLswEhA5Ua95r0BXvg-PYsK9+w-JPQyE9IoHsqABhel2pHfygjk9YopPsFKI3pQ5InAjWG0FY7bCb-CHTQpDYHaO+secYBwcJahwuw0NmbDyMymlYL+UaGXG0DLrqIgerr870Z7GMfdPSje5977f3oI0AF0LkXp-qCF+L6Xx2eFdRh8jpkXCuE3AyDyhXtkKn3+yZkM6T0baUPR3Z-LkTkP-HfaVbrUzIgHsZIP8TzRkcQcgOAogQMDAK3WPNISQH7e3GvMbVyNdDdHkKID9d9PdA9I9E9M9ZMBQEYNwBwLANwewQKe4dwB9O9Dgp9F9N9MgndL9KufBWuEDQDeEeoEDKBPMCDNnDBKAWDVBMhdnRDLKRQjBNDOSPMLDOBHDMQABAjIjBvbYdjCROBSjDPQPJdBdGRSCPjRjQTYTKMAzbjQMXjejDAATAAhwgbCkMTUkOTSbfwhTQMbTFTNTUjMRZ0LTNqfvMIniQzELbYYIjzA1QMCcX2bEEgQLKATMIUCgcCfVQ1Y4E1NOK0G0QEYYHsQMYAMQAAXR9GbmZgU3c1QU828ynFZ38z4SCydEKiy1MxKOagtUi1BBi2GCxwDFahS1jjSzICq2y1TDm30DmNM2K1K0t0qz6KdwwFq1jnq0DEazAA61oFa32PazgOgN6x23ckG2G1G3ZECKm3uImzzwW2wOW3+wuPyk20VCuLwjoE-A4QRG4QSltHNHsAkCNVriiiR0ERZ0MVykp1V3d1p2MN4l1z3DUSyk4lRNyheNe3P2FzwIB0Twl0MKl1oE1SH11URPOxpz3Go0sOnGsN1wZPnVnSe0WL5w+y+1+wT3F1BzGRVBqAhBxATDFgAm4XqH8UxRV1pI92zwsLZNZ2Z04kghZK90ZMex5xjwP22h+35HsBkA5D5OByN0+OlBqGyMGAt2bjJOl2JU3z6lEkGgoBpLV3MIQQjQVM9LRMZwDyDx91oCfwtLNzqmj3zywKJHj1WxAOd1dyRLpP9IiOfz910X9OD1D3NKklDJtLxMjNtyJNjPr28O2H+JvmsGJh-GeB8HsASSTDSgSUKPXwFTzDTxBGvg3m4mkDgUxIiWoxymMSIDTwu37N4mdDbLtQ7KqAgC7LzN1P1MNONK1C-3ZH5Fy1r23AdxJIFOxTaKBCrJsCgBUFKHvgpN9i1WAkO11XpUXhO1lSHLIBHK9y9NTOTU5ILyLxLzL2XMryd2rwqzG2TGLN20bzUnhFODb0AVpk7wUx7zAtln72lEpMvOHy-lPyFJFLKmOH2AfkZSlICWGFcDRNHwBOb1ikZRBNSkRGItPyIvTSRCMXQupVeE+BkHBBIH3LpW3wSIpEwP3xoG5OP1H2oD1INKNOEoJMv3qJEoXPEqvxvy-PvyTif101wgWLf3-0Ag-wBl-Of1-y0r-2dDXJwiAK3P7zAIsudDAPf0gK63WzAFgK1HgNMyQOsDQs6zQIwJ1LABt1wPWIILDnXSPhINoD8gCiPJCCMBFjgAUHH0hySyGEtgStoAth9mmgEMrPwTWG9l9n9kDlEM4TUDGEkMwwXW0L-l0Lw0AVxgMIZEClsHuHxCyMzDDBDSUjABmDMWKyGDCC0zgHoAAHINpWREAhMwwABSWDGYnQbEdoBQT0DkVAUgWDKnbQeGaC+ajAX6aDAanlHossaUTqtQHlTqmoE65IHlczfpJzGKmYW7E6qRUgM606pKPqwa8gAKbQOMYwCARAKCxGHavarUIcbpD0rPEHeou6p6h60gY6-auUQ62Gk66GmYC6tfOXLfIESccKO6i6qG56p616-Yd6-yHQb6owX6-65a3ansEG2WD03PFMPKaUGs-GmGuGgqA6jqpG0686nlapP2AEepNpRAXGmGgmtiXq4mgaj6smxhSmjvQG2m1Qem6jStJm+o1mx656x6jmsdRG463m1GnlZpMqdoaaDpW6+6tml6qW-qmW0mr6+Wv6xWmm4GlWkbfXWdQSTW1wG23WoG-W7mhoO2wahHNQJUbQNvea9GeULbNiagAgJOwGo2i61HGAS6CK2lQWtpCAeYbpPHIcM23Oy20W627W5GyW7raW2Wp2n6l26ClOi65W0G6jFtBFJtZ0H2-KLWvGiuqGvWzmDqx6p5OAIGhaQK4g0s0K0miKqKroHxCEoooYAY81ZXWgb9IQzxOuXKxuAqpUYqsDCkLQ+YHQvQmqzueqxq5q8gVqoezq0eom+24aklMayahYdLbQWamKnCRa5aoM1XNammRGTa7at2oOo6yuvm+4PIoYVxcY6EwMGYP2C6sQO6lBnlBZMuvulGwm0Oh2z68mhWxu8B0BD2j0r0iG-Kf2pG+Gm8YOqB423pZkCAFxIYBB4YQAAeBkGVBUH0HeHMGHQxaba8Hq77ba6iGG6AbSG6bPac9i0xyNae6-b+6A66H+wGHU7LqKLXlWp2pdAlrPgkceG+GpEMGhHy7cGq63qCG5b66qalb3bW7nyElOJMSoN1DYAu7mawAtaUa1HOaEbh6ur9hx6ow8hJ6+BV1Cg6A5BsxdFwh55chJA4nMgph2QphnQF4l4kxsn6g8gwBV0aigA">Effizienzstigerung durch mehr Wettbewerb</a></p>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -570,13 +960,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./Wer.html" class="pagination-link" aria-label="Wer ist an Wirtschaftspolitik beteiligt?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Wer ist an Wirtschaftspolitik beteiligt?</span></span>
+      <a href="./Traeger.html" class="pagination-link" aria-label="Träger der Wirtschaftspolitik">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Träger der Wirtschaftspolitik</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Literatur.html" class="pagination-link" aria-label="Literatur">
-        <span class="nav-page-text">Literatur</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./Wettbewerb.html" class="pagination-link" aria-label="Wettbewerb">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wettbewerb</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

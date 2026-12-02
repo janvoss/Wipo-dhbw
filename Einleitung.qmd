@@ -2,6 +2,136 @@
 
 ## Wo stehen wir?
 
+### BIP
+
+```{r}
+#| message: false
+#| warning: false
+#| output: false
+
+
+library(tidyverse)
+library(eurostat)
+
+table <- "nama_10_gdp"
+
+df <- get_eurostat(table,
+                   type = "label",
+                   time_format = "num",
+                   select_time="Y",
+                    cache = T) %>%
+             filter(unit == 'Chain linked volumes (2020), million euro',
+                    na_item == 'Gross domestic product at market prices'
+)
+
+# head(df)
+
+```
+
+```{r}
+#| warning: false
+#| message: false
+#| cache: true
+#| fig-cap: "Entwicklung des BIPs in Deutschland"
+
+df %>% filter(geo == 'Germany') %>%
+   ggplot(aes(TIME_PERIOD, values))+
+   geom_point()+
+   geom_smooth(method = 'glm')+
+  
+   scale_y_log10()+
+   theme_light()+
+  labs(title="Entwicklung des BIPs in Deutschland",
+       x= "Jahr",
+       y= "BIP (Mio Euro)",
+       caption= "Darstellung: Jan S. Voßwinkel, Daten: Eurostat Tabelle nama_10_gdp")
+
+
+```
+
+
+### Unsicherheit
+
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: Economic Policy Uncertainty Index
+
+library(tidyverse)
+library(readxl)
+
+url <- "https://www.policyuncertainty.com/media/Europe_Policy_Uncertainty_Data.xlsx"
+destfile <- "Europe_Policy_Uncertainty_Data.xlsx"
+
+download.file(url, destfile, mode = "wb")
+
+df <- read_excel(destfile)
+
+df_long <- df %>%
+  pivot_longer(
+    cols = ends_with("_News_Index"),
+    names_to = "country",
+    values_to = "index"
+  )
+
+# head(df_long)
+
+df <- df_long %>%
+  mutate(date = make_date(Year, Month)) %>%
+  filter(country %in% c("Germany_News_Index", # "European_News_Index", 
+                        "France_News_Index"))
+
+df$country[df$country=="Germany_News_Index"] <- "Deutschland"
+# df$country[df$country=="European_News_Index"] <- "Europa"
+df$country[df$country=="France_News_Index"] <- "Frankreich"
+
+url <- "https://www.policyuncertainty.com/media/US_Policy_Uncertainty_Data.xlsx"
+destfile <- "US_Policy_Uncertainty_Data.xlsx"
+
+download.file(url, destfile, mode = "wb")
+
+df_usa <- read_excel(destfile)
+
+# head(df_usa)
+
+df_long <- df_usa %>%
+  pivot_longer(
+    cols = ends_with("Index"),
+    names_to = "country",
+    values_to = "index"
+  )
+
+
+df_long$country[df_long$country=="News_Based_Policy_Uncert_Index"] <- "USA"
+
+# head(df_long)
+
+df_usa <- df_long %>%
+     mutate(date = make_date(Year, Month))
+
+# head(df_usa)
+
+df <- rbind(df, df_usa)
+
+df %>% filter(Year >= 2000) %>%
+ggplot(aes(x = date, y = index, color= country)) +
+  geom_line() +
+  theme_light()+
+  labs(title = "Policy Uncertainty Index für Deutschland, Frankreich und die USA",
+       x = "Datum",
+       y = "Index",
+       color = "Land",
+       caption = "Darstellung: Jan S. Voßwinkel. Daten: https://www.policyuncertainty.com")
+
+
+```
+
+
+### Polarisierung
+
+![Index der politischen Polarisierung](Polarisierung.png)
+
+
 ## Womit befasst sich die Wirtschaftspolitik
 
 ### Was sagt die Bundesregierung?
@@ -462,6 +592,142 @@ dot.edge('oberziel', 'kriterien', style='dashed', color='#DC2626')
 # Speichern der Grafik als SVG-Datei
 dot.render('wirtschaftspolitische_ziele_systematik', format='svg', cleanup=True)
 
+# Ausgabe im Jupyter / IPython Notebook
+# display(dot)
 ```
 
-![Wirtschaftspolitische Ziele ]('wirtschaftspolitische_ziele_systematik.svg)
+
+![Wirtschaftspolitische Ziele ](wirtschaftspolitische_ziele_systematik.svg)
+
+## Entwicklung wirtschaftspolitischer Kernvariablen
+
+
+```{r}
+#| message: false
+#| warning: false
+#| output: false
+
+
+# Benötigte Pakete laden
+library(eurostat)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Regionen definieren: Deutschland und EU27 (post-Brexit)
+regions <- c("DE", "EU27_2020")
+
+# -------------------------------------------------------------------------
+# 1. Datenabruf und Aufbereitung
+# -------------------------------------------------------------------------
+
+# 1.1 BIP pro Kopf (Reales BIP, verkettete Volumen 2015, in Euro)
+gdp_pc <- get_eurostat("nama_10_pc", time_format = "num") %>%
+  filter(geo %in% regions, na_item == "B1GQ", unit == "CLV15_EUR_HAB") %>%
+  select(geo, TIME_PERIOD, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  mutate(indicator = "BIP pro Kopf (Real, €)")
+
+# 1.2 Wirtschaftswachstum (Prozentuale Veränderung zum Vorjahr)
+growth <- get_eurostat("nama_10_gdp", time_format = "num") %>%
+  filter(geo %in% regions, na_item == "B1GQ", unit == "CLV_PCH_PRE") %>%
+  select(geo, TIME_PERIOD, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  mutate(indicator = "BIP-Wachstum (%)")
+
+# 1.3 Arbeitslosigkeit (Prozent der Erwerbspersonen, 15-74 Jahre)
+unemp <- get_eurostat("une_rt_a", time_format = "num") %>%
+  filter(geo %in% regions, age == "Y15-74", sex == "T", unit == "PC_ACT") %>%
+  select(geo, TIME_PERIOD, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  mutate(indicator = "Arbeitslosenquote (%)")
+
+# 1.4 Inflation (HVPI, jährliche Veränderungsrate)
+inflation <- get_eurostat("prc_hicp_aind", time_format = "num") %>%
+  filter(geo %in% regions, coicop == "CP00", unit == "RCH_A") %>%
+  select(geo, TIME_PERIOD, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  mutate(indicator = "Inflation (HVPI, %)")
+
+# 1.5 Treibhausgasemissionen pro Kopf (Tonnen)
+ghg <- get_eurostat("sdg_13_10", time_format = "num") %>%
+  filter(geo %in% regions, src_crf == "TOTXMEMO", unit == "T_HAB") %>%
+  select(geo, TIME_PERIOD, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  mutate(indicator = "THG-Emissionen (Tonnen/Kopf)")
+
+# 1.6 Handelsindikatoren
+trade_raw <- get_eurostat("nama_10_gdp", time_format = "num") %>%
+  filter(geo %in% regions, na_item %in% c("B1GQ", "P6", "P7"), unit == "CP_MEUR") %>%
+  select(geo, TIME_PERIOD, na_item, values) %>%
+  rename(time = TIME_PERIOD, value = values) %>%
+  pivot_wider(names_from = na_item, values_from = value) %>%
+  mutate(
+    `Nettoexporte (% BIP)` = ((P6 - P7) / B1GQ) * 100,
+    `Handelsoffenheit (% BIP)` = ((P6 + P7) / B1GQ) * 100
+  ) %>%
+  select(geo, time, contains("%")) %>%
+  pivot_longer(cols = contains("%"), names_to = "indicator", values_to = "value")
+
+# -------------------------------------------------------------------------
+# 2. Datensatz zusammenführen
+# -------------------------------------------------------------------------
+
+df_all <- bind_rows(gdp_pc, growth, unemp, inflation, ghg, trade_raw) %>%
+  drop_na(value) %>%
+  mutate(indicator = factor(indicator, levels = c(
+    "BIP pro Kopf (Real, €)",
+    "BIP-Wachstum (%)",
+    "Arbeitslosenquote (%)",
+    "Inflation (HVPI, %)",
+    "Nettoexporte (% BIP)",
+    "Handelsoffenheit (% BIP)",
+    "THG-Emissionen (Tonnen/Kopf)"
+  )))
+
+# -------------------------------------------------------------------------
+# 3. Einzelne Visualisierungen per Schleife ausgeben
+# -------------------------------------------------------------------------
+
+geo_labels <- c("DE" = "Deutschland", "EU27_2020" = "EU-27")
+indicators <- levels(df_all$indicator)
+
+
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| #| fig-cap: "Wirtschaftspolitische Kernvariablen im Vergleich. Daten: Eurostat. Darstellung: Jan S. Voßwinkel"
+
+for (ind in indicators) {
+  df_sub <- df_all %>% filter(indicator == ind)
+  
+  if (nrow(df_sub) > 0) {
+    p <- ggplot(df_sub, aes(x = time, y = value, color = geo)) +
+      geom_line(linewidth = 0.9) +
+      scale_color_manual(
+        values = c("DE" = "#2c3e50", "EU27_2020" = "#e74c3c"),
+        labels = geo_labels
+      ) +
+      scale_x_continuous(
+        breaks = seq(min(df_sub$time, na.rm = TRUE),
+                     max(df_sub$time, na.rm = TRUE), by = 5)
+      ) +
+      theme_minimal(base_size = 12) +
+      theme(
+        legend.position = "bottom",
+        legend.title = element_blank(),
+        panel.grid.minor = element_blank(),
+        axis.title.x = element_blank(),
+        axis.title.y = element_blank(),
+        plot.title = element_text(face = "bold", size = 13)
+      ) +
+      labs(title = as.character(ind))
+    
+    # In R Markdown / Quarto gibt print() in einer Schleife jede Grafik einzeln aus
+    print(p)
+  }
+}
+```
+
