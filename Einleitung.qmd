@@ -1,5 +1,161 @@
 # Einleitung
 
+## Was ist Wirtschaftspolitik?
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wirtschaftspolitik_Systematik",
+    comment="Systematik und Aufgabenfelder der Wirtschaftspolitik",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Begriff, Knappheit & Legitimation
+dot.node(
+    "root",
+    label='<<B>Wirtschaftspolitik</B><BR/><FONT POINT-SIZE="9">Gesetze, Regulierungen, Institutionen &amp; Maßnahmen staatlicher / supranationaler Akteure<BR/>bei knappen Ressourcen (Erzeugung, Verteilung &amp; Interessenkonflikte)</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+dot.node(
+    "legitimation",
+    label='<<B>Legitimation &amp; Oberziel</B><BR/><FONT POINT-SIZE="9">Eingriffe schränken Freiheiten ein &rarr; Begründung über Freiheit, Gerechtigkeit &amp; Sicherheit<BR/>Zentrales Oberziel: Sicherung &amp; Mehrung des gesellschaftlichen Wohlstandes</FONT>>',
+    fillcolor="#EFF6FF",
+    fontcolor="#1E3A8A",
+    color="#2563EB"
+)
+
+dot.edge("root", "legitimation")
+
+# 2. Teilbereiche: Ordnungspolitik vs. Prozesspolitik + Finanzpolitik
+dot.node(
+    "ordnung",
+    label='<<B>Ordnungspolitik</B><BR/><FONT POINT-SIZE="9">&bull; Langfristiger rechtlicher &amp; institutioneller Rahmen<BR/>&bull; Wirtschaftsverfassung, Eigentum, Vertragsfreiheit,<BR/>  Wettbewerbsordnung &amp; Begrenzung wirtschaftlicher Macht</FONT>>',
+    fillcolor="#F0FDF4",
+    fontcolor="#14532D",
+    color="#16A34A"
+)
+
+dot.node(
+    "prozess",
+    label='<<B>Prozesspolitik</B><BR/><FONT POINT-SIZE="9">&bull; Kurz- bis mittelfristige Eingriffe in laufende Abläufe<BR/>&bull; Geld-, Fiskal-, Konjunktur- &amp; Arbeitsmarktpolitik<BR/>&bull; Gezielte Steuerung der gesamtwirtschaftlichen Entwicklung</FONT>>',
+    fillcolor="#FFFBEB",
+    fontcolor="#78350F",
+    color="#D97706"
+)
+
+dot.node(
+    "finanz",
+    label='<<B>Finanzpolitik (Scharnierfunktion)</B><BR/><FONT POINT-SIZE="9">&bull; Finanziert öffentliche Aufgaben über Einnahmen &amp; Ausgaben<BR/>&bull; Wirkt zugleich allokativ und distributiv</FONT>>',
+    fillcolor="#F3E8FF",
+    fontcolor="#4C1D95",
+    color="#7C3AED"
+)
+
+dot.edge("legitimation", "ordnung")
+dot.edge("legitimation", "prozess")
+dot.edge("ordnung", "finanz", style="dashed")
+dot.edge("prozess", "finanz", style="dashed")
+
+# 3. Cluster: Drei klassische Hauptaufgaben
+with dot.subgraph(name="cluster_aufgaben") as c_aufg:
+    c_aufg.attr(
+        label="Inhaltliche Hauptaufgaben der Wirtschaftspolitik",
+        style="rounded,dashed",
+        color="#475569",
+        fontcolor="#1E293B",
+        fontsize="11"
+    )
+    c_aufg.node(
+        "allokation",
+        label='<<B>Allokation</B><BR/><FONT POINT-SIZE="9">&bull; Korrektur von Marktversagen<BR/>&bull; Öffentliche Güter, externe Effekte,<BR/>  natürliche Monopole<BR/>&bull; Effiziente Ressourcennutzung</FONT>>',
+        fillcolor="#F8FAFC",
+        color="#334155"
+    )
+    c_aufg.node(
+        "distribution",
+        label='<<B>Distribution</B><BR/><FONT POINT-SIZE="9">&bull; Korrektur primärer Einkommens- &amp;<BR/>  Vermögensverteilung nach Marktleistung<BR/>&bull; Ausrichtung des sekundären Ergebnisses<BR/>  an sozialer Gerechtigkeit</FONT>>',
+        fillcolor="#F8FAFC",
+        color="#334155"
+    )
+    c_aufg.node(
+        "stabilisierung",
+        label='<<B>Stabilisierung</B><BR/><FONT POINT-SIZE="9">&bull; Dämpfung von Rezession &amp; Inflation<BR/>&bull; Gesamtwirtschaftliches Gleichgewicht:<BR/>  Beschäftigung, Preisstabilität,<BR/>  stetiges Wachstum, Außenwirtschaft</FONT>>',
+        fillcolor="#F8FAFC",
+        color="#334155"
+    )
+
+dot.edge("finanz", "allokation")
+dot.edge("finanz", "distribution")
+dot.edge("prozess", "stabilisierung")
+
+# 4. Wissenschaftliche Analyse: Normativ vs. Positiv
+dot.node(
+    "normativ",
+    label='<<B>Normative Theorie</B><BR/><FONT POINT-SIZE="9">&bull; Nutzt Bewertungsmaßstäbe / Wohlfahrtskriterien<BR/>&bull; Fragt, wie Regeln &amp; Instrumente gestaltet sein sollten,<BR/>  um die Gesamtwohlfahrt zu optimieren</FONT>>',
+    fillcolor="#E0F2FE",
+    fontcolor="#0C4A6E",
+    color="#0284C7"
+)
+
+dot.node(
+    "positiv",
+    label='<<B>Positive Theorie &amp; Neue Politische Ökonomie</B><BR/><FONT POINT-SIZE="9">&bull; Erklärt tatsächlich beobachtbare Politik<BR/>&bull; Akteure verfolgen eigenen Nutzen (Politiker:<BR/>  Wiederwahl; Bürokraten: Budgetausweitung)</FONT>>',
+    fillcolor="#FEE2E2",
+    fontcolor="#7F1D1D",
+    color="#DC2626"
+)
+
+dot.edge("allokation", "normativ")
+dot.edge("distribution", "normativ")
+dot.edge("stabilisierung", "normativ")
+dot.edge("allokation", "positiv")
+dot.edge("distribution", "positiv")
+dot.edge("stabilisierung", "positiv")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wirtschaftspolitik_systematik", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Begriff Wirtschaftspolitik](wirtschaftspolitik_systematik.svg)
+
 ## Wo stehen wir?
 
 ### BIP
