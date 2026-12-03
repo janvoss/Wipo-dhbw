@@ -21,6 +21,18 @@ Insgesamt stehen je 10 Einheitern der Güter $x_1$ und $x_2$ zur Verfügung, die
 
 ### Effizienz unter vollkommenem Wettbewerb
 
+-   Unter den Bedingungen des vollkommenen Wettbewerbs führen Märkte zu Effizienz
+
+-   Bedingungen:
+
+    -   vollständige Information
+    -   Akteure handeln rational
+    -   homogene Güter
+    -   keine externen Effekte
+    -   keine zeitlichen, örtlichen Präferenzen
+    -   Abwesenheit von Marktmacht auf *beiden* Marktseiten (atomistische Marktstruktur)
+    -   unendliche Reaktionsgeschwindigkeit
+    -   keine Transaktionskosten
 
 
 ```{r}
@@ -260,3 +272,219 @@ ggplot() +
 ### Effizienzsteigerung durch mehr Wettbewerb
 
 [Effizienzstigerung durch mehr Wettbewerb](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgAIBeRp5l1t9jzr7gHQjqy0AygAsAlhACetAILpEtAMJEArgCcIRUgFoA8gBsxAcyKoi+2jDGlhAFQCiASQDi9gHIARd7WdqKALwBrIgBncgg+Om5omNi49j4+QwAjNSg1SQAKEPEpAEpE-loPOAAzCWsxEloAEzg1WgAhChVSf3qiZPrS-QATghE4WkyAVUcCiBUxWgAebVoeqZqABSgjOEy+WlpSa304VYg4fU2wZXVNHQNjU3MFAFl0wJ1aADcQjFoRsnqjkXgICFUPUgXBnmJXkNMkJyMYKHUfABpApgPK4La0DEhMR1ZLpAAyUEkqlImwg2222Nx6UOxzJFIpAHccaQRAxaABmdHkhm0EQAFlOjzUzzCahUz3UPFR3N5tBChjqakcEFQrVOETwmJ5ct1FOlMgg-igIgsSq+Pw0cH+FGGEDyiGluG1etdlgk7IAjM6MW65TAoAAPdkAVgADD6dX6Ga8oPoVEN6LQAEyR6NysJwVBetG+-VR7YiNSZXMFvmC6XC56odKwODkNTS0sZxX1FVq0nSqBOl3phnS5ZqIjiZKVV6oPxiELDKAOnt5vtWclJ8NpvsUgPBpPJsMR3vrt5xhNe3drg+Z7Mr5u8hfy1vK1Xq6XJedl6PSmFwYwqCBGWr1Wg3CgAZSjSdZhmSOctVvaMl3ZMMMBDM9103UNkL7WN40TWhvX3dcL3gxDr37MsixLWVeQFU5EVCcIxQlUh1GGRF2RqWgACpaEDAB9MQAD1kxRYiKQVHE20fTswBqbiazSGBXwPbYDUBXY4D-c1fACYJM3JTIaig9D0zgpMENwmC-VQldDOjTDjxMxDrL9Aj7M9YSlNI4s3L5Y5UFsOBA0kgAJCRGS-EIFA8KBajEIZNKNbTwnlWF1l05wWO3DjakynixDRTE8HM3VpQnIgahUfwYrUGwACs4DqadvgbP4AVoMQYB8fYxAGdZmQGGxQogOEGjjacummYIVKgH5yTSjAmzzYS8wDCRaROW9mRqVl2QATgohk6AALVC6YPDENY5PgWgji6I4JCmpVb0WHEsCIRl6V1Yh4xgCBMgANmdVB9C0XRWg7U4AxFetliB0ge0GYwRBsJNpX5cNUEDJsvO2T6VG+v6AZhkHSDB6VyjUGBoa0OGvyMRH2RRtGMdRCY5S81JyNvW9DuO2h7DUdZkkGsIoC6fR9nJa6KC-aAIAessnpqF63vMnG8f+wq5VCsXVve9cqMrJ4GwFoWQiGAAyWgAHVh30UoTSqps9r7RGYH0ImSZQIwjCwOAQhUfRSBCea3z1FndSx2hVZ+9WQ91LX9B1jXdX1sBGt+a0ARCUEKvKEIBiGPnjanU3HaTuUXbd0GnzAMmYB9v2A6D1Ey4pMPWdvNvaDDiYJkiYoygqXZqnNIR6khNRtHxIgjDEQI+FNtRx9meZSh-Agh5+iQO2dEkOzyWgQAxDEBDgKBwUhJp6jgAZJl-f8GmcTrurgXrEZCUKqrgDE4AARymFI1BiFxsvWgfhgK7EhJkQ+UYopzFahJAAJN2KMyQQFb1aAgl8UY2JwPQaQBB0lZKwDzOSXBiCIhRjzHQc4GgtBXT0IYEwZgLBWBsJmOEstbRxSCLRW0mQ0rsmTJlNinEcqdxyiAqKAB6CCmVMjkgANQ4X3kooRnF9J5gABrcWFg0OB5JRG8TzKgHRpB0iSNoPMVBnFtG6LzFQnwL8JDklqrQAAYmIcmUAFB830AAN+nEuFQ04aI6WGCIrivEBKdxKuUUgvEQEmN0dlBJ8wImZBytEvMpAtBxhkkOOJICDG0FidYIxlCox0BooCXGFBwh+B+M6QcpVyp1IoA08gtAfxsWcL7WApBGQ2ztkWWGlTaCIkEPZEMciorzFQOxfeNj2J5gINOOBCFpmcUyLMkppj0iLNoLYsxjYxnLEmSUziSzLHCFxpdc0sZAEi3FuM3hulikRMyYJdkOSzH6HyUQOJxi1lzL2Q0GxoLrnvLkZ8zuPy8l+zUIDYJIDVm0CUagIOFT9q0AOsAgAavUIwT8RAKDxeYfQYReiyzhC8iAgR1ANP8MMfEbVrALAAD8NHJNoAAfF0o4stDADE7to4gMBsxwOkbQLBDITFiolfMMM9ixluM5dFIY9dSDQBAmBIY9VaDS3aPoAVFomoZwoOFLR3EtCDDUMCu01zXIpLEHmGQ3E-D2p2dYw51rWQgmVQyQwYRdYUgkUmHKzojnmKTFGtQAMIVJiSccwypT4nTETQUspYhnRwr+am75uS82ZtIE7bG04kyrIBuWkpIQc2Fp0eoJF1bc0NsRfGWtt5RVEHFeyLt4r43yvZHK7tqBS0+ptSCXtvrbW1tkO6327I3UeoWhiAAvmHY+DB4jbtYJujwjgZDOCwDIe49wcIPBkFgREthlj2CwEIW917HB4vsJund76mAYl3hgiGgQoYwxAQ0pUlNSTQIZLA+YeCkEAG5pVoMQckWDODIOIMIbWeSUYPUgN-v-MQqQgEwBLAGjcQZuKaJAZuTIHqEF9uzJxT0GBPRIRwmGTum5uIAE0KNBm2ZlBjYZmOelY8R7YgMtCZDcCMfE+JnSSek45Lihh2oVsyHudjmi8qSCU+yAgqnnTsY4xHRTIt6ZgF6SEfpQwpoCy0FLWgVZSAAnApkDTPYtMmeRmAQcYVaAyNCYlTIqAURjpIx6TzDngR2uBOfKEMgvZ+BnvUUgwXCqlBIKQDAy1lwpmdJ9TLUAwv5WSPoYCc8tQEH8vlwrDHUyFUDEGat0oXVakkA10zzXnTJFINITz+hg4kQZEYQBNR5FbkAlJmTV0evjfk5HcwpmhtEm2kqrUAdpvShCOYHE-X8zYoc9qkQoE1hfyjIYI4IRMi6b3FAKRkFcvbOdKx3L83PPUA5AAdne-YRoAAOHs+hGRsSTByTuDi4tDbUpVcg04HPWbgMkOh-DETaCELcvVAFyQePJhQB0tBljskyMmdiNQpH2nYpovMZ3faXb05YUjGn7t7kJ8I3z8COwIPtJldTeVPqmeoG4tx723G7n+4D9kIORO0DoI-L8z9X6BzOzFChgaJDU909R2NzoNegp57T6jSb9nOjW6ZmoWhyA1B7Lzzzi3JAchW0bsXSYGMhk7lTi7V2te+xozr+7+vQWe5CAgg3ag8rG886b0g5vLcvfyjbu3ougc4SIpLswEhA5Ua95r0BXvg-PYsK9+w-JPQyE9IoHsqABhel2pHfygjk9YopPsFKI3pQ5InAjWG0FY7bCb-CHTQpDYHaO+secYBwcJahwuw0NmbDyMymlYL+UaGXG0DLrqIgerr870Z7GMfdPSje5977f3oI0AF0LkXp-qCF+L6Xx2eFdRh8jpkXCuE3AyDyhXtkKn3+yZkM6T0baUPR3Z-LkTkP-HfaVbrUzIgHsZIP8TzRkcQcgOAogQMDAK3WPNISQH7e3GvMbVyNdDdHkKID9d9PdA9I9E9M9ZMBQEYNwBwLANwewQKe4dwB9O9Dgp9F9N9MgndL9KufBWuEDQDeEeoEDKBPMCDNnDBKAWDVBMhdnRDLKRQjBNDOSPMLDOBHDMQABAjIjBvbYdjCROBSjDPQPJdBdGRSCPjRjQTYTKMAzbjQMXjejDAATAAhwgbCkMTUkOTSbfwhTQMbTFTNTUjMRZ0LTNqfvMIniQzELbYYIjzA1QMCcX2bEEgQLKATMIUCgcCfVQ1Y4E1NOK0G0QEYYHsQMYAMQAAXR9GbmZgU3c1QU828ynFZ38z4SCydEKiy1MxKOagtUi1BBi2GCxwDFahS1jjSzICq2y1TDm30DmNM2K1K0t0qz6KdwwFq1jnq0DEazAA61oFa32PazgOgN6x23ckG2G1G3ZECKm3uImzzwW2wOW3+wuPyk20VCuLwjoE-A4QRG4QSltHNHsAkCNVriiiR0ERZ0MVykp1V3d1p2MN4l1z3DUSyk4lRNyheNe3P2FzwIB0Twl0MKl1oE1SH11URPOxpz3Go0sOnGsN1wZPnVnSe0WL5w+y+1+wT3F1BzGRVBqAhBxATDFgAm4XqH8UxRV1pI92zwsLZNZ2Z04kghZK90ZMex5xjwP22h+35HsBkA5D5OByN0+OlBqGyMGAt2bjJOl2JU3z6lEkGgoBpLV3MIQQjQVM9LRMZwDyDx91oCfwtLNzqmj3zywKJHj1WxAOd1dyRLpP9IiOfz910X9OD1D3NKklDJtLxMjNtyJNjPr28O2H+JvmsGJh-GeB8HsASSTDSgSUKPXwFTzDTxBGvg3m4mkDgUxIiWoxymMSIDTwu37N4mdDbLtQ7KqAgC7LzN1P1MNONK1C-3ZH5Fy1r23AdxJIFOxTaKBCrJsCgBUFKHvgpN9i1WAkO11XpUXhO1lSHLIBHK9y9NTOTU5ILyLxLzL2XMryd2rwqzG2TGLN20bzUnhFODb0AVpk7wUx7zAtln72lEpMvOHy-lPyFJFLKmOH2AfkZSlICWGFcDRNHwBOb1ikZRBNSkRGItPyIvTSRCMXQupVeE+BkHBBIH3LpW3wSIpEwP3xoG5OP1H2oD1INKNOEoJMv3qJEoXPEqvxvy-PvyTif101wgWLf3-0Ag-wBl-Of1-y0r-2dDXJwiAK3P7zAIsudDAPf0gK63WzAFgK1HgNMyQOsDQs6zQIwJ1LABt1wPWIILDnXSPhINoD8gCiPJCCMBFjgAUHH0hySyGEtgStoAth9mmgEMrPwTWG9l9n9kDlEM4TUDGEkMwwXW0L-l0Lw0AVxgMIZEClsHuHxCyMzDDBDSUjABmDMWKyGDCC0zgHoAAHINpWREAhMwwABSWDGYnQbEdoBQT0DkVAUgWDKnbQeGaC+ajAX6aDAanlHossaUTqtQHlTqmoE65IHlczfpJzGKmYW7E6qRUgM606pKPqwa8gAKbQOMYwCARAKCxGHavarUIcbpD0rPEHeou6p6h60gY6-auUQ62Gk66GmYC6tfOXLfIESccKO6i6qG56p616-Yd6-yHQb6owX6-65a3ansEG2WD03PFMPKaUGs-GmGuGgqA6jqpG0686nlapP2AEepNpRAXGmGgmtiXq4mgaj6smxhSmjvQG2m1Qem6jStJm+o1mx656x6jmsdRG463m1GnlZpMqdoaaDpW6+6tml6qW-qmW0mr6+Wv6xWmm4GlWkbfXWdQSTW1wG23WoG-W7mhoO2wahHNQJUbQNvea9GeULbNiagAgJOwGo2i61HGAS6CK2lQWtpCAeYbpPHIcM23Oy20W627W5GyW7raW2Wp2n6l26ClOi65W0G6jFtBFJtZ0H2-KLWvGiuqGvWzmDqx6p5OAIGhaQK4g0s0K0miKqKroHxCEoooYAY81ZXWgb9IQzxOuXKxuAqpUYqsDCkLQ+YHQvQmqzueqxq5q8gVqoezq0eom+24aklMayahYdLbQWamKnCRa5aoM1XNammRGTa7at2oOo6yuvm+4PIoYVxcY6EwMGYP2C6sQO6lBnlBZMuvulGwm0Oh2z68mhWxu8B0BD2j0r0iG-Kf2pG+Gm8YOqB423pZkCAFxIYBB4YQAAeBkGVBUH0HeHMGHQxaba8Hq77ba6iGG6AbSG6bPac9i0xyNae6-b+6A66H+wGHU7LqKLXlWp2pdAlrPgkceG+GpEMGhHy7cGq63qCG5b66qalb3bW7nyElOJMSoN1DYAu7mawAtaUa1HOaEbh6ur9hx6ow8hJ6+BV1Cg6A5BsxdFwh55chJA4nMgph2QphnQF4l4kxsn6g8gwBV0aigA)
+
+### Die beiden Hauptsätze der Wohlfahrtsökonomik
+
+***
+**Erster Hauptsatz der Wohlfahrtsökonomik**: 
+Unter der Annahme von vollständiger Konkurrenz ist jedes allgemeine Wettbewerbsgleichgewicht Pareto-effizient.
+
+
+**Zweiter Hauptsatz der Wohlfahrtsökonomik**: 
+Jede gewünschte Pareto-effiziente Allokation kann als Wettbewerbsgleichgewicht erreicht werden, vorausgesetzt, es werden vorab eine geeignete pauschale Umverteilung vorgenommen.
+
+***
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import SVG, display
+
+# Erstellung des Graphviz-Digraphs
+dot = graphviz.Digraph(
+    name="Wohlfahrtsoekonomik",
+    comment="Erster und zweiter Hauptsatz der Wohlfahrtsökonomik",
+    format="svg",
+)
+
+# Globale Attribute für ein sauberes, modernes Layout
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.5",
+    ranksep="0.6",
+    fontname="DejaVu Sans, Arial, Helvetica, sans-serif",
+    fontsize="11",
+)
+
+# Standard-Knoten-Styling
+dot.attr(
+    "node",
+    shape="rectangle",
+    style="rounded,filled",
+    fillcolor="#F8F9FA",
+    color="#343A40",
+    penwidth="1.5",
+    fontname="DejaVu Sans, Arial, Helvetica, sans-serif",
+    fontsize="10",
+    margin="0.4,0.3",
+)
+
+dot.attr("edge", fontname="DejaVu Sans, Arial, Helvetica, sans-serif", fontsize="9", color="#495057", penwidth="1.2")
+
+# Header / Titel-Knoten
+dot.node(
+    "Title",
+    "Hauptsätze der Wohlfahrtsökonomik\n(Effizienz vs. Verteilung)",
+    shape="ellipse",
+    fillcolor="#212529",
+    fontcolor="#FFFFFF",
+    style="filled",
+    fontsize="12",
+)
+
+# ==========================================
+# 1. HAUPTSATZ (SUBGRAPH)
+# ==========================================
+with dot.subgraph(name="cluster_1h") as c:
+    c.attr(label="1. Hauptsatz: Markt als Effizienzmotor", style="dashed", color="#2B6CB0", bgcolor="#EDF2F7")
+
+    c.node(
+        "H1_Annahmen",
+        "Annahmen:\n• Vollständige Konkurrenz",
+        fillcolor="#EBF8FF",
+        color="#2B6CB0",
+    )
+    c.node(
+        "H1_Kern",
+        "Kernsatz:\nJedes Wettbewerbsgleichgewicht\nist Pareto-effizient.",
+        fillcolor="#BEE3F8",
+        color="#2B6CB0",
+    )
+    c.node(
+        "H1_Politik",
+        "Wirtschaftspolitik:\n• Dezentrale Marktsteuerung bevorzugt\n• Kein Staatseingriff bei funktionierendem Markt\n• Eingriffe nur bei Marktversagen",
+        fillcolor="#EBF8FF",
+        color="#2B6CB0",
+    )
+
+    c.edge("H1_Annahmen", "H1_Kern")
+    c.edge("H1_Kern", "H1_Politik")
+
+# ==========================================
+# 2. HAUPTSATZ (SUBGRAPH)
+# ==========================================
+with dot.subgraph(name="cluster_2h") as c:
+    c.attr(label="2. Hauptsatz: Trennung von Allokation & Verteilung", style="dashed", color="#2F855A", bgcolor="#F0FFF4")
+
+    c.node(
+        "H2_Annahmen",
+        "Annahmen:\n• Erfüllung der Annahmen des 1. Hauptsatzes\n• Existenz verzerrungsfreier Pauschaultransfers",
+        fillcolor="#F0FFF4",
+        color="#2F855A",
+    )
+    c.node(
+        "H2_Kern",
+        "Kernsatz:\n Jede Pareto-effiziente Allokation\nist als Gleichgewicht durch geeignete\nStartvermeidensverteilung realisierbar.",
+        fillcolor="#C6F6D5",
+        color="#2F855A",
+    )
+    c.node(
+        "H2_Politik",
+        "Wirtschaftspolitik:\n• Zweistufiger Ansatz: Erst umverteilen, dann Markt überlassen\n• Keine Eingriffe in relative Preise\n• Dilemma: Reale Steuern/Transfers sind meist verzerrend (Trade-off)",
+        fillcolor="#F0FFF4",
+        color="#2F855A",
+    )
+
+    c.edge("H2_Annahmen", "H2_Kern")
+    c.edge("H2_Kern", "H2_Politik")
+
+# Verbindungen vom Haupttitel zu den beiden Subgraphen
+dot.edge("Title", "H1_Annahmen")
+dot.edge("Title", "H2_Annahmen")
+
+# Querverbindung / Fazit
+dot.node(
+    "Fazit",
+    "Wirtschaftspolitisches Fazit:\nDer 1. Hauptsatz sichert die Größe des Kuchens (Effizienz).\nDer 2. Hauptsatz regelt das Aufteilen des Kuchens (Verteilung) via Lump-Sum Transfers.",
+    shape="note",
+    fillcolor="#FEFCBF",
+    color="#D69E2E",
+)
+
+dot.edge("H1_Politik", "Fazit", style="dotted", constraint="false")
+dot.edge("H2_Politik", "Fazit", style="dotted", constraint="false")
+
+# 1. Als SVG-Datei speichern (rendert 'wohlfahrtssoekonomik.svg')
+svg_filepath = dot.render(filename="wohlfahrtssoekonomik", cleanup=True)
+
+# 2. Ausgabe direkt in IPython / Jupyter Notebook / Shinylive
+# display(SVG(filename=svg_filepath))
+```
+
+![Die beiden Hauptsätze der Wohlfahrtsökonomik](wohlfahrtssoekonomik.svg)
+
+### Ist das alles was Märkte und Preise können?
+
+```{python}
+#| include: false
+
+import graphviz
+# from IPython.display import display
+
+# Graphviz Digraph erstellen
+dot = graphviz.Digraph('Marktwirtschaft_System', format='svg')
+
+# Globale Attribute für ein professionelles Layout
+dot.attr(rankdir='TB', size='12,12')
+dot.attr('node', shape='box', style='filled,rounded', fontname='Helvetica', fontsize='10', margin='0.2,0.1')
+dot.attr('edge', fontname='Helvetica', fontsize='9', color='#4A5568', fontcolor='#2D3748', penwidth='1.2')
+
+# Subgraph 1: Fundament & Wissen
+with dot.subgraph(name='cluster_0') as c:
+    c.attr(label='Fundament: Dezentrale Marktordnung & Wissen', style='dashed', color='#CBD5E0', bgcolor='#F7FAFC', fontname='Helvetica-Bold', fontsize='12')
+    c.node('wissen', 'Dezentral verstreutes Wissen\n(Ressourcenknappheiten, Kosten, Nutzen)', fillcolor='#EBF8FF', color='#3182CE', fontcolor='#2B6CB0')
+
+# Subgraph 2: Preissystem
+with dot.subgraph(name='cluster_1') as c:
+    c.attr(label='Das Preissystem (Kommunikations- & Nervensystem)', style='solid', color='#BEE3F8', bgcolor='#EDF2F7', fontname='Helvetica-Bold', fontsize='12')
+    c.node('preise', 'Marktpreise / Preisveränderungen\n(Verdichtung von Informationen)', fillcolor='#BEE3F8', color='#3182CE', fontcolor='#1A365D', style='filled,bold,rounded')
+    c.node('signal_steigend', 'Signalfunktion:\nSteigender Preis = Höhere Knappheit', fillcolor='#EBF8FF', color='#4299E1')
+    c.node('anreiz_konsum', 'Anpassung Konsumenten:\nVerbrauch reduzieren / substituieren', fillcolor='#E2E8F0', color='#4A5568')
+    c.node('anreiz_prod', 'Anpassung Produzenten:\nAngebot ausweiten', fillcolor='#E2E8F0', color='#4A5568')
+    c.node('gewinn_verlust', 'Gewinn- & Verlustrechnung:\nAnzeige produktiver Ressourcennutzung', fillcolor='#E2E8F0', color='#4A5568')
+
+# Subgraph 3: Wettbewerb
+with dot.subgraph(name='cluster_2') as c:
+    c.attr(label='Der Wettbewerb (Dynamischer Prozess der Rivalität)', style='solid', color='#C6F6D5', bgcolor='#F0FFF4', fontname='Helvetica-Bold', fontsize='12')
+    c.node('entdeckung', 'Entdeckungsverfahren:\nSuche nach ungenutzten Tauschgelegenheiten & Arbitrage', fillcolor='#C6F6D5', color='#38A169', fontcolor='#22543D', style='filled,bold,rounded')
+    c.node('gewinnaussicht', 'Gewinnaussichten & Innovation:\nAnreiz für neue Konkurrenten', fillcolor='#E6FFFA', color='#319795')
+    c.node('ausrichtung', 'Ausrichtung an Kundenpräferenzen\n& Kostenminimierung', fillcolor='#E6FFFA', color='#319795')
+    c.node('machtbegrenzung', 'Begrenzung wirtsch. Macht\nAbbau von Monopolen & Handlungsfreiheit', fillcolor='#E6FFFA', color='#319795')
+
+# Subgraph 4: Ergebnis & Wohlfahrt
+with dot.subgraph(name='cluster_3') as c:
+    c.attr(label='Ergebnis: Dynamische Effizienz & Fortschritt', style='dashed', color='#FEFCBF', bgcolor='#FFFFF0', fontname='Helvetica-Bold', fontsize='12')
+    c.node('fortschritt', 'Dynamische Effizienz & Wohlfahrt:\nIntegrierte Nutzung verstreuten Wissens', fillcolor='#FEFCBF', color='#D69E2E', fontcolor='#744210', style='filled,bold,rounded')
+
+# Verbindungen (Kanten / Wirkungsketten)
+dot.edge('wissen', 'preise', label='wird verdichtet durch')
+dot.edge('wissen', 'entdeckung', label='wird erschlossen durch')
+
+dot.edge('preise', 'signal_steigend', label='sendet Signal')
+dot.edge('signal_steigend', 'anreiz_konsum')
+dot.edge('signal_steigend', 'anreiz_prod')
+dot.edge('preise', 'gewinn_verlust', label='steuert')
+
+dot.edge('entdeckung', 'preise', label='bildet & passt an', color='#2B6CB0', penwidth='2.0')
+dot.edge('entdeckung', 'gewinnaussicht')
+dot.edge('gewinnaussicht', 'ausrichtung', label='zwingt zu')
+dot.edge('gewinnaussicht', 'machtbegrenzung', label='führt zu')
+
+dot.edge('anreiz_prod', 'fortschritt')
+dot.edge('gewinn_verlust', 'fortschritt')
+dot.edge('ausrichtung', 'fortschritt')
+dot.edge('machtbegrenzung', 'fortschritt')
+dot.edge('fortschritt', 'wissen', label='Rückkopplung:\nneue Rahmenbedingungen', style='dashed', constraint='false')
+
+# 1. Als SVG-Datei speichern
+svg_filename = dot.render('marktwirtschaft_preise_wettbewerb', format='svg', cleanup=True)
+print(f"SVG Datei erfolgreich gespeichert unter: {svg_filename}")
+
+# 2. Direkt im Jupyter / IPython Notebook anzeigen
+# display(dot)
+```
+
+
+![Wettbewerb und Preise](marktwirtschaft_preise_wettbewerb.svg)
