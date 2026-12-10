@@ -273,6 +273,279 @@ ggplot() +
 
 [Effizienzsteigerung durch mehr Wettbewerb](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgAIBeRp5l1t9jzr7gHQjqy0AygAsAlhACetAILpEtAMJEArgCcIRUgFoA8gBsxAcyKoi+2jDGlaAaV0A5IQBUZD5wFEHtABQiiamIAXiSkUPoUAJS0AOJqFEEA1kQAzuQQfHTc2Tm5eex8fIYARmpQapI+KeJSkYX8tAAicABmEtZiJLQAJnBqtABCFCqkQX1ExX0t+gAnBCJwvgCqAJJ1ECpitAA82rTTm90AClBGcD58tLSk1hEnEHD6F2DK6po6Bsam5goAsuWJHS0ABuKQwtCWZD6DxE8AgKVQfQRcEBYmBix8thIaSgUNitjqYEiuEutFJKTEvWK5QAMlBJKpSBcIFcrhSqeV7o9mazWQB3SmkEQMWgAZhJLN5tBEABZnv81IC0moVID1DwiRKpbQUoZemoVhBUCNnhk8GTJdqrayNTIIEEoCILPqIVCNHBYRRfBBIogNbgLdag5YJCKAIwB0nB7UwKAADxFAFYAAyRy3R3nA8IqRb0WgAJjTGe1aTgqHDxKjNvTVxEah8lZr0rlGoVgNQ5VgcHIag1jZLer6huNTI1UH9geLvI1RzURHExQ6wNQ8TEKV8UF9E6rU6sLLzKaLU9ZsYTefzydTk+PIOzudoYcvR5vpfLB-7Up3OsHBqNJo1xTbk2GYakI5DGCoEBGD0fS0A4UDzC0ZRnL4xRbuaX4ZnuIrJhgibPsep5JgRU5ZvoObhiRxavjheEftOTZ1g2WpSrKzxYqW8KkCqar9JiAD6Wx5gQtAAFS0HGgmEvRrK6pSQ5-qOhD8R2ZQwEBN5XBqWJcbi5CxPE9rJJxvgEOhVFYaGeZXph0ZEXmAAcNnAdGZEUeezmaTq5BvrQiYyVpjH1gF0qPKgzhwHGSkABISHycBrgoQxbP4gQhGQ4RenECTGekvgxLYIpmbQRhiPoNhiDAsQRGI8xnAK8w2P6tlWhqkliOJeY+FAtB7MVAD0qFid6tAANQPpEkTggAYgAP-0LLaAAfLQkEUN0hjzLQyQQOiailX0NioOJZxnCyBAYH2VYyVWsYSFyTxfgK3RCiKACcLG8nQABa8VbI0YinGp8C0A8kwPBIuL6l+ByUlgRB8jyVrEORMAQD4ABsAaoPoWi6CMI7PLGirdkcuOkBOCzGCINh5hqMopqgcZ9iFVwoyoaOY9j5P46QhMam0agwGTWiUwlRg0yK9OM8zRLrNqIWlMxX5fj9f20B4+1wMUEBrmEkz6BELJgxQCXQBA0NNrD3Tw4jtns5zWMtdq8WGw9SPHmxrYAj2Zw62uKSLAAZLQADq876C0jpqBTmrO1aNMwPovP8ygRhGFgcApCo5UpFdLlWvLhefVKDvo07Bcu48+ju-H2pe2AkI9jCcIpMiQRiG0KTzIsmt+7rbdwH2JfFonycE-+YCCzAmfZ7n+fHkXCtfkvtBF+s6yZE0rTtDcXQukIfR7doNJEKViR8IHah7TsewtJBBB7+jEgjgGjIjtEICkqSAhwFAqLokGH0OA8wNhQRgv0GINU6pwAajTFI8UY5D0lHAAAjpsEogQOa31oPEBCNx0Q+C-umHquxaAvxGAAEnHOmYoOCKGkEoYBdMIkyF7h8AwyhBAVKdhgAGHqexcLJjDNEOgQhaoLDUKWQ2FAAzdCgG3WgPUVoiWKDVYoFN0wsjIZwjI6Yqx0FeBoLQoM9CGBMGYCwVgbA7RxFCFk2UjKpDyj4AqRVV7tRwd1XqtABpDXEj4Fk40RGrwABr8RxP0MhLJxLtSrKgCJYQol7AEbQOh4lwmRKrAY2IsCJAsgAFaLGmmIIWUAFA+GOj44qsTBLxLnG0UggkvEJMidU6ItSxBVlIFocIKkGnWBwTE2gK4iCNLqfo9MdAdLZzhOkQy5AAyziIN0FQYx7ELMWJBbouSUiwFIHyCOUc6yaN5AQdcZDcKJmGt4vYrSkkdNoJkpJ8SLl7EqYk8o7ThrPPKN03p+gInqBxioN5vj1zjVQHnSZX1aCZxaMA+0Rg1AADeAD7iwWjzR6GIRYcZtAyHmIHXwoduykEmIg4oKQ4QoUmFsXyZkqzhOIDAcsZDbm+OiINZhDFYWz1INARCyFFi9HXGbMY+gHgsibtCD0rcFAJPiOuPMMh+JKp8ekiSEzeThK0JIsFgSfEiOGnE9Mqr1VkNSZq3VQokTZPTIYNIHtWQiWEiPLVQkPUBl+f0PMPrsafN9SMwNVFRnjM9WG6wgkAw9LCICyNtNrgAv6WM6w7rzlFRSNjZVIys1JrjUCtQIKc2xr6dnIt5Es1fmZUQVlIoa2svdTa-V9b+J6qRAGc1WcRRduhbyIuABfIuP8GD5DHawEdjQVgyBiFgGQvxfgPj+DILAthnBHA8FgIQG610rAAGoeBHeO49TBSTvyocTRIpNyY4MMvqEWTJiG8lIXsThUAADcaT6GKSYVWC1ew0EYLEKUMQHMGxVlYXsJVXD7W8lPPxUJODTw+Ggw28s4kwwYDDPhB8yZV7wYAJpIfjN4jDGBkw4cfKveJ5MfAOCWDSGkAZ6OMYslcOMhgqrCR8FeeDoTiS0EkJxoqPGAyEdZux-QUA6F0zADELO+zFi4j9loU2tA2ykBpRifjE4hPSalmAWcCV1yDQ4i41AhJ3UnigFZMkYANOIikYiABGIZDp3iAdGOlmWotFCBgO6+4CwBhRv5mzgWAJSYIBfc0BBIqhds5hwsLU4zxhzRqLp5pJCpYMxlgMGjpCyf0AvasvJkWUkCWeOCDGmOgwK1V1jvjzAGeRfSN6yYJzlTqxqFI5hKTFcCrCjTgqRBIVOMg3khgHgpB8AQUTSj+poWC91AMeHgtNdk9QUUAB2LbHgBgOQ63yHZeZRTUambQaKARgihEygZHKziKCJHUIAtxwkqzScm+cYUbrGsWA29NaaW3pqXkO8dsUZ3YVQISjAuBpA5K6woFWT703ZuoZDbgrOlCfUCdm1eaD9zygCc6wZ7oWhyDdAnCjZrZRJCina+afQR3wx0SRxILOM25to8iTjlDmOCdqADPjwNRPSBdbAKT0g5PKfrbsy12n9OAyM7B5h-ysHWRmAkHD3nKQsfo6F5Etbf27PUA8DKMMMgwyKAnKgLaeYwwfV8ZFEU+YWcwtZBEM63Rng9JXNTWObH3dwE9yJ72ioBUIRG8K7ccnDJJAeyyVxhVhKWbs0Y942gocSPqhI2OEmXUy9mxqTbO29sHYwjQAHQOQfl5N2bi3VvNTXmtMT7jEYHzMZkAJm333fF0ZkB3gM9uidM+4+KMUHe89XHywZogE5ijQVk3ycQ5A59EDjBgKnsm5dOUp07u3g7h2SiyCe49k7p2zvnYu-MCgljuE3Q4Dw0VfheG3Zu1-u6D1HpP+Os9E9GHTwfVvXWj6AfSIXe2-RHGoU-ToR0R-R5VZH-VoEAzKmAywRgHAxYSAJ1wIDVyuHg08TYRI210oV7VoG5UeUw2w0Hzw1unjH4iI0ILjFIwfHI0oxoLdyuBxi0Do2q2Y14KbylA40qhE14zoPagEyE2EO41EMkgIzzw430zzEihXCzgpBIEqQUXIHlAoBQlFSQIkAlSlVdGbjlQoHXGeADDjGADEAAF1IwiQWYA89MZM7MjM1wyC7B49fALNmoC4AsDMZV3RPR4RHNkQXNfASkylyFvMC5fMyB4tAtCxfsEiDM1EEJotgs4t-C7cMAksC4Us4w0swBctBNstZMSjp9Ct+sm8ysvcIBKsWMaspARRGjDdqdWsFdaAW87Mes9RqiclLs0obsIg7snETIXQPADDHhp4epE9mlk93s1E2c-Aio2j-tAdgdOilcRRTtcDaBf40hhtRszhWcpsOc8dMdSDyCltoNe0VsccZci9ttdt9tQcdiIdWQ6BDRug0RKQcwZFIFY8+h9AUU+13c2cUdOdLi1Vu1BofB8xho0IedbiYS81VtfsDNqA3oHIZQPAZBRQ3iTtFdRcScFEFgKcHCOD9jqpocRBs9Gp4dcU9EJsISOdoN2pBdMdxClsLidd+cRcxcJcpcYtHiwA5c6dCSWDVcHVWTcdOSdduTe99ckl5TKF+TiTBSyc4AKS1jZcacJSGcR8pSPirgxFQFrA+ZIJARYgPB5j8RmlxVaSpV4kiBNdpt2To1fFdSi9sTcT8TrdbdaAZRMjKskjtiTsTTqS3CEQrSbAoAVAWgIE4Us5w8hUxsntr5xt1dXSyB3SuTPTlTyhvSaBTdzdLcAye97cQzndXdeVA9PdvdTBAgJZ-cBDtQPd1oQ8wB+Ujio9y9vjfjVlq5YJHExg1AQTzCYhbSxAU8NRRzcovQ5jPVGVy8py7SCo6l+yLY0RwQZBURsRjQIBARh545N9e8niS9Xia9fS8SCSa9K9Njo8sScTbynzSz69h42ypRujZs28ki28HB+84JO9sZAzZtAKB9gKAxgyHw3ph8wdZsx8kKAwx9ALJ80kSTZNZ9zR58DMl9rAh4cK18N9RTt9OjYtKsRFSQh1v4j9aAIoop4yUgjBpM4AFA3NkUg9cUkEw5Dpg5kz7Ff9LTGFTgM4s4c44cgCLY+hVgwD0xEDkDMFQN0DV5opnBfgaQNDSxkxnUtIwBth9YRi0ghM4B6AAByZ6IURAR8ZMAAUk-TiJ0ApDGAUDDFFFQFIE-U+20CphbNcowAxnfTMqWl8O1A1AMrUCWgMu6CiuKCWnkz2RgE0x0LYu2AWyiv6lIBiuiu8hMvMvICim0HCGMAgEQGbJpiCpCvNDnG2WIP9XB3sLSqyoyu4iqvdXCtauitiviugTpLyQZJUMSjSriqauyqytyoiHysih0GKqMFKvKs8uConBqotmIP5wDHzAEw1BtNGpasitCs-H0s6uau2DipmQ5goHmUutSvSt2pyuMsmrMoKpmvMXmr90quWtUFWug3OQ2q2rAB2syuysyv2rwBViOsiq6tOqWmWVWXWSuqhEQGGparGp2QetMqeumqKterKveqWuqq+q93xzzU2vsMBpOpBravBoiomoxuKACH1G0B91cqZh1F6x2WoAIC5sqqhriqEA5hBiYs8PhAuvsT2G2VoFhrWWuogE2SRtuqBqivGvRqmsKtmrepbJ5ris+tqug1LUBXLWLT+rJqnORruspoOunH0syo+zgCquugP1otNPoumqYpYsmAUEmPtEeAeGMNlWCKEsgOnlngkrBTvRkpWDkt5AUvQRQJAzA1UvUs0o7G0t0rswMtttpvMsspEGssvHsv2FCG0GcrYofHcs8q6LZx8vFhpn8sCvxvaohqVuyrit+BStoCKVoEiNjF8DjG2GzjirEDSoHqWlEl9DNsVvutF0eueuxpKtxs1obtwUJuII5IavTsnotrBqbA6shpOrivkwFAgEKWKVKR7p8EAAHgfulQQe4em+0e8ehWk65W6ejG2e9WheiqpelaomvnAZJpMQY2uzcm4G1qy2m0Ju3m+K2PBclkYQ3QDy8ERPa+2+-qEex+kayel+vKzGtWnGhaj6gm3WzHAgIB7a02zesB7esK62wyu2jUB26i9YAdeoOgOQcsSJdIS+GoSQdhnwTYEUTYAMK+G+PMERvoSIMAAdGwoAA)
 
+### Monopolistische Konkurrenz
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Monopolistische_Konkurrenz_Erklaerung",
+    comment="Struktur, Gleichgewicht und Wohlfahrtseffekte monopolistischer Konkurrenz",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Grundidee & passendes Beispiel
+dot.node(
+    "root",
+    label='<<B>Monopolistische Konkurrenz</B><BR/><FONT POINT-SIZE="9">Marktform zwischen Monopol und vollständiger Konkurrenz<BR/>Passendes Beispiel: Spezialitäten-Cafés / Restaurants im Stadtviertel</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Cluster: Zentrale Marktmerkmale
+with dot.subgraph(name="cluster_merkmale") as c_merk:
+    c_merk.attr(
+        label="Zentrale Marktmerkmale",
+        style="rounded,dashed",
+        color="#1D4ED8",
+        fontcolor="#1E3A8A",
+        fontsize="11"
+    )
+    c_merk.node(
+        "heterogenitaet",
+        label='<<B>Produkt- &amp; Standortdifferenzierung</B><BR/><FONT POINT-SIZE="9">&bull; Heterogene, aber enge Substitute (Röstung, Ambiente,<BR/>  Lage, Service) &rarr; fallende Nachfragekurve<BR/>&bull; Begrenzte Preissetzungsmacht statt Preisnehmerschaft</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_merk.node(
+        "anzahl_zutritt",
+        label='<<B>Viele Anbieter &amp; freier Marktzutritt</B><BR/><FONT POINT-SIZE="9">&bull; Relativ viele Läden &rarr; kaum strategische<BR/>  Reaktionsverbundenheit wie im Oligopol<BR/>&bull; Niedrige Zutrittshürden &rarr; Gewinne locken neue Cafés an</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_merk.node(
+        "nichtpreis",
+        label='<<B>Nicht-Preis-Wettbewerb</B><BR/><FONT POINT-SIZE="9">&bull; Konkurrenz über Konzept, Qualität, Design,<BR/>  Öffnungszeiten, Kundenbindung &amp; Marketing</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+
+dot.edge("root", "heterogenitaet")
+dot.edge("root", "anzahl_zutritt")
+dot.edge("root", "nichtpreis")
+
+# 3. Cluster: Kurzfristiges vs. Langfristiges Gleichgewicht
+with dot.subgraph(name="cluster_gleichgewicht") as c_ggw:
+    c_ggw.attr(
+        label="Gleichgewichtsdynamik (Kurz- vs. Langfrist)",
+        style="rounded,dashed",
+        color="#B45309",
+        fontcolor="#78350F",
+        fontsize="11"
+    )
+    c_ggw.node(
+        "kurzfrist",
+        label='<<B>Kurzfristige Gewinnmaximierung</B><BR/><FONT POINT-SIZE="9">&bull; Optimaler Output bei GE = GK<BR/>&bull; Preis p* auf individueller Nachfragekurve<BR/>&bull; Bei p* &gt; DK(x*): positiver ökonomischer Gewinn</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+    c_ggw.node(
+        "langfrist",
+        label='<<B>Langfristige Tangentenlösung</B><BR/><FONT POINT-SIZE="9">&bull; Marktzutritte verschieben Nachfrage nach links<BR/>&bull; Tangentialpunkt: p* = DK(x*) bei GE(x*) = GK(x*)<BR/>&bull; Ökonomischer Gewinn = 0 (Normalgewinn gedeckt)</FONT>>',
+        fillcolor="#FEF3C7",
+        color="#B45309"
+    )
+    c_ggw.edge("kurzfrist", "langfrist", label="Marktzutritt / -austritt")
+
+dot.edge("heterogenitaet", "kurzfrist")
+dot.edge("anzahl_zutritt", "langfrist")
+
+# 4. Cluster: Wohlfahrtsökonomische Bewertung
+with dot.subgraph(name="cluster_wohlfahrt") as c_wohl:
+    c_wohl.attr(
+        label="Wohlfahrtsökonomische Einordnung",
+        style="rounded,dashed",
+        color="#15803D",
+        fontcolor="#14532D",
+        fontsize="11"
+    )
+    c_wohl.node(
+        "ineffizienz",
+        label='<<B>Allokative &amp; produktive Ineffizienz</B><BR/><FONT POINT-SIZE="9">&bull; Preis über Grenzkosten (p* &gt; GK) &rarr; Wohlfahrtsverlust<BR/>&bull; Tangente links vom DK-Minimum &rarr; Überkapazität<BR/>  (x* &lt; x_BO; Café nicht voll ausgelastet)</FONT>>',
+        fillcolor="#FEF2F2",
+        color="#DC2626"
+    )
+    c_wohl.node(
+        "vielfalt",
+        label='<<B>Produktvielfalt als Nutzengewinn</B><BR/><FONT POINT-SIZE="9">&bull; Höhere Auswahl für heterogene Präferenzen<BR/>&bull; Trade-off zwischen Stückkosten / Preis und<BR/>  gewünschter Vielfalt (Dixit-Stiglitz-Logik)</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+
+dot.edge("langfrist", "ineffizienz")
+dot.edge("langfrist", "vielfalt")
+dot.edge("nichtpreis", "vielfalt", style="dashed")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+#display(dot)
+output_path = dot.render(filename="monopolistische_konkurrenz_erklaerung", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Monopolistische Konkurrenz](monopolistische_konkurrenz_erklaerung.svg)
+```{r}
+#| message: false
+#| warning: false
+#| fig-cap: "Monopolistische Konkurrenz"
+
+library(ggplot2)
+
+# 1. Modellparameter (exakte Tangentenlösung bei x* = 20, p* = 70)
+a <- 100      # Prohibitivpreis
+b <- 1.5      # Steigung der Nachfragekurve
+F_fix <- 800  # Fixkosten
+c1 <- 20      # Linearer Kostenparameter
+c2 <- 0.5     # Quadratischer Kostenparameter
+
+# Funktionen definieren
+p_func  <- function(x) a - b * x
+ge_func <- function(x) a - 2 * b * x
+gk_func <- function(x) c1 + 2 * c2 * x
+dk_func <- function(x) F_fix / x + c1 + c2 * x
+
+# Gleichgewichtswerte (GE = GK)
+x_star <- (a - c1) / (2 * b + 2 * c2)  # x* = 20
+p_star <- p_func(x_star)               # p* = 70 (= DK(20))
+ge_star <- ge_func(x_star)             # GE* = GK* = 40
+
+# Betriebsoptimum (Minimum der Durchschnittskosten: DK = GK)
+x_bo <- sqrt(F_fix / c2)               # x_BO = 40
+p_bo <- dk_func(x_bo)                  # DK_min = 60
+
+# Datenrahmen für die Kurven
+x_grid <- seq(4, 65, by = 0.2)
+df_curves <- rbind(
+  data.frame(x = x_grid, y = p_func(x_grid),  Kurve = "Nachfrage (p)"),
+  data.frame(x = x_grid, y = ge_func(x_grid), Kurve = "Grenzerlös (GE)"),
+  data.frame(x = x_grid, y = gk_func(x_grid), Kurve = "Grenzkosten (GK)"),
+  data.frame(x = x_grid, y = dk_func(x_grid), Kurve = "Durchschnittskosten (DK)")
+)
+
+# Sinnvollen Bereich für GE >= 0 und DK <= 115 filtern
+df_curves <- subset(df_curves, y >= 0 & y <= 115)
+
+# Farb- und Linientyp-Zuordnung
+farben <- c(
+  "Nachfrage (p)"            = "#2563EB",
+  "Grenzerlös (GE)"          = "#7C3AED",
+  "Grenzkosten (GK)"         = "#EA580C",
+  "Durchschnittskosten (DK)" = "#16A34A"
+)
+
+linientypen <- c(
+  "Nachfrage (p)"            = "solid",
+  "Grenzerlös (GE)"          = "dashed",
+  "Grenzkosten (GK)"         = "solid",
+  "Durchschnittskosten (DK)" = "solid"
+)
+
+# 2. Plot erstellen
+ggplot(df_curves, aes(x = x, y = y, color = Kurve, linetype = Kurve)) +
+  # Hilfslinien für Gleichgewicht (x*, p*) und GE = GK
+  annotate("segment", x = x_star, xend = x_star, y = 0, yend = p_star,
+           linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  annotate("segment", x = 0, xend = x_star, y = p_star, yend = p_star,
+           linetype = "dotted", color = "grey30", linewidth = 0.8) +
+  annotate("segment", x = 0, xend = x_star, y = ge_star, yend = ge_star,
+           linetype = "dotted", color = "grey50", linewidth = 0.7) +
+
+  # Optionaler Hinweis auf Betriebsoptimum / Überkapazität
+  annotate("segment", x = x_bo, xend = x_bo, y = 0, yend = p_bo,
+           linetype = "dotted", color = "#16A34A", linewidth = 0.7) +
+  annotate("segment", x = x_star, xend = x_bo, y = 10, yend = 10,
+           arrow = arrow(ends = "both", length = unit(0.18, "cm")),
+           color = "grey35", linewidth = 0.6) +
+ # annotate("text", x = (x_star + x_bo) / 2, y = 14,
+#           label = "Überkapazität", size = 3.3, color = "grey25") +
+
+  # Kosten- und Erlöskurven
+  geom_line(linewidth = 1.2) +
+
+  # Markante Punkte einzeichnen
+  annotate("point", x = x_star, y = ge_star, color = "#7C3AED", size = 3.2, shape = 4, stroke = 1.5) +
+  annotate("point", x = x_star, y = p_star,  color = "#DC2626", size = 3.8) +
+  annotate("point", x = x_bo,   y = p_bo,    color = "#16A34A", size = 2.8) +
+
+  # Punktbeschriftungen
+  annotate("text", x = x_star + 1.8, y = p_star + 4.5,
+           label = "Tangentialpunkt\n(p* = DK = 70, Gewinn = 0)",
+           hjust = 0, size = 3.5, fontface = "bold", color = "#991B1B") +
+  annotate("text", x = x_star + 1.8, y = ge_star - 2,
+           label = "GE = GK = 40",
+           hjust = 0, size = 3.4, color = "#5B21B6") +
+  annotate("text", x = x_bo + 1.2, y = p_bo - 4,
+           label = "Betriebsoptimum\n(min. DK)",
+           hjust = 0, size = 3.2, color = "#15803D") +
+
+  # Achsen und Skalen
+  scale_color_manual(values = farben) +
+  scale_linetype_manual(values = linientypen) +
+  scale_x_continuous(
+    limits = c(0, 70),
+    breaks = c(0, x_star, x_bo, 60),
+    labels = c("0", expression(x^"*" == 20), expression(x[BO] == 40), "60"),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(
+    limits = c(0, 115),
+    breaks = c(0, ge_star, p_bo, p_star, 100),
+    labels = c("0", "40", "60", expression(p^"*" == 70), "100"),
+    expand = c(0, 0)
+  ) +
+
+  # Beschriftungen & Theme
+  labs(
+    title = "Monopolistischer Wettbewerb: Langfristiges Gleichgewicht (Tangentenlösung)",
+    subtitle = "Freier Marktzutritt führt zu Nullgewinnen (p* = DK) bei GE = GK im fallenden Ast der DK-Kurve",
+    x = "Menge des Unternehmens (x)",
+    y = "Preis / Kosten / Erlös",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_classic() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    plot.subtitle = element_text(size = 11, color = "grey30"),
+    legend.position = "top",
+    panel.grid.minor = element_blank(),
+    axis.line = element_line(color = "grey30")
+  )
+```
+
+
 ### Die beiden Hauptsätze der Wohlfahrtsökonomik
 
 ***

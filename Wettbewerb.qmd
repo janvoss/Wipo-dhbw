@@ -2,6 +2,8 @@
 
 ## Wettbewerbskonzepte
 
+### Wettbewerbsschulen
+
 ```{python}
 #| output: false
 
@@ -176,6 +178,285 @@ print(f"SVG erfolgreich gespeichert unter: {output_path}")
 ```
 
 ![Wettbewerbskonzepte](wettbewerbskonzeptionen.svg)
+
+### Die Rolle von Unternehme(r)n
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Schumpeter_vs_Kirzner_Wettbewerb",
+    comment="Gegenüberstellung von Schumpeter und Kirzner zum dynamischen Wettbewerb",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Gemeinsamer Ausgangspunkt: Dynamischer Wettbewerb
+dot.node(
+    "root",
+    label='<<B>Wettbewerb als dynamischer Prozess</B><BR/><FONT POINT-SIZE="9">Abgrenzung von statischem Gleichgewicht (Neoklassik) &rarr; Fokus auf<BR/>Unternehmertum, Wissen, Wandel &amp; Marktprozesse</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Linker Strang: Joseph Schumpeter
+with dot.subgraph(name="cluster_schumpeter") as c_sch:
+    c_sch.attr(
+        label="Joseph Schumpeter: Schöpferische Zerstörung",
+        style="rounded,dashed",
+        color="#1D4ED8",
+        fontcolor="#1E3A8A",
+        fontsize="11"
+    )
+    c_sch.node(
+        "sch_unternehmer",
+        label='<<B>Pionierunternehmer &amp; Innovation</B><BR/><FONT POINT-SIZE="9">&bull; Setzt neue Kombinationen durch (Produkte,<BR/>  Verfahren, Märkte, Quellen, Organisation)<BR/>&bull; Stört bestehendes Gleichgewicht</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_sch.node(
+        "sch_gewinn_zerstoerung",
+        label='<<B>Temporäre Monopolrente &amp; Zerstörung</B><BR/><FONT POINT-SIZE="9">&bull; Innovationsgewinne als Anreiz &amp; Risikolohn<BR/>&bull; Imitation erodiert Rente; Altes wird verdrängt<BR/>  (schöpferische Zerstörung)</FONT>>',
+        fillcolor="#DBEAFE",
+        color="#1D4ED8"
+    )
+    c_sch.edge("sch_unternehmer", "sch_gewinn_zerstoerung")
+
+# 3. Rechter Strang: Israel Kirzner
+with dot.subgraph(name="cluster_kirzner") as c_kir:
+    c_kir.attr(
+        label="Israel Kirzner: Entdeckungs- & Arbitrageprozess",
+        style="rounded,dashed",
+        color="#15803D",
+        fontcolor="#14532D",
+        fontsize="11"
+    )
+    c_kir.node(
+        "kir_unternehmer",
+        label='<<B>Findigkeit (Alertness) bei unvollständigem Wissen</B><BR/><FONT POINT-SIZE="9">&bull; Erkennt übersehene Gewinnchancen &amp; Lücken<BR/>  (eher Entdecken/Arbitrage als Erfinden)<BR/>&bull; Bewegt Markt zum Gleichgewicht hin</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_kir.node(
+        "kir_koordination",
+        label='<<B>Arbitragegewinn &amp; Plankoodination</B><BR/><FONT POINT-SIZE="9">&bull; Schließt Preis-/Wissenslücken &amp; gleicht Preise an<BR/>&bull; Baut Ungleichgewichte &amp; Irrtümer ab<BR/>&bull; Voraussetzung: freier Marktzutritt</FONT>>',
+        fillcolor="#DCFCE7",
+        color="#15803D"
+    )
+    c_kir.edge("kir_unternehmer", "kir_koordination")
+
+dot.edge("root", "sch_unternehmer")
+dot.edge("root", "kir_unternehmer")
+
+# 4. Ergänzende Synthese
+dot.node(
+    "synthese",
+    label='<<B>Komplementäre Perspektiven auf den Marktprozess</B><BR/><FONT POINT-SIZE="9">Schumpeter betont radikale Neuerungen &amp; Strukturwandel &bull; Kirzner betont<BR/>unternehmerische Wachsamkeit, Arbitrage &amp; Koordination im Alltag</FONT>>',
+    fillcolor="#F8FAFC",
+    fontcolor="#0F172A",
+    color="#334155"
+)
+
+dot.edge("sch_gewinn_zerstoerung", "synthese")
+dot.edge("kir_koordination", "synthese")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="schumpeter_vs_kirzner_wettbewerb", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Unternehmertum und Wettbewerb](schumpeter_vs_kirzner_wettbewerb.svg)
+
+### Evolutorische Sicht auf Wettbewerb
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wettbewerb_Begriff_Wirkung_Ergebnisse",
+    comment="Begriffliche Sichtweisen, Wirkungsmechanismen und Ergebnisse des Wettbewerbs",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Dach: Wettbewerb
+dot.node(
+    "root",
+    label='<<B>Wettbewerb</B><BR/><FONT POINT-SIZE="9">Koordinations- und Ausleseprozess bei freiwilligem Tausch<BR/>auf Märkten für Güter und Leistungen</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Cluster: Begriffliche Sichtweisen
+with dot.subgraph(name="cluster_begriff") as c_beg:
+    c_beg.attr(
+        label="Begriffliche Sichtweisen",
+        style="rounded,dashed",
+        color="#1D4ED8",
+        fontcolor="#1E3A8A",
+        fontsize="11"
+    )
+    c_beg.node(
+        "klassisch",
+        label='<<B>Klassische Sicht</B><BR/><FONT POINT-SIZE="9">&bull; Beobachtbare Rivalität um Zuschlag oder Angebot<BR/>  (Vorbild: Auktionen, Ausschreibungen)</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_beg.node(
+        "evolutorisch",
+        label='<<B>Evolutorische Sicht</B><BR/><FONT POINT-SIZE="9">&bull; Fortlaufender Prozess der Erzeugung &amp;<BR/>  Durchsetzung neuen Wissens &amp; von Innovationen</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_beg.node(
+        "entdeckung",
+        label='<<B>Entdeckungsverfahren</B><BR/><FONT POINT-SIZE="9">&bull; Offenlegung &amp; Abbau ungleich verteilten<BR/>  Wissens über Wertschätzungen &amp; Präferenzen</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+
+dot.edge("root", "klassisch")
+dot.edge("root", "evolutorisch")
+dot.edge("root", "entdeckung")
+
+# 3. Cluster: Wirkungsmechanismen auf verschiedenen Ebenen
+with dot.subgraph(name="cluster_wirkung") as c_wirk:
+    c_wirk.attr(
+        label="Wirkungsmechanismen im Marktprozess",
+        style="rounded,dashed",
+        color="#B45309",
+        fontcolor="#78350F",
+        fontsize="11"
+    )
+    c_wirk.node(
+        "parameter",
+        label='<<B>Aktionsparameter der Rivalität</B><BR/><FONT POINT-SIZE="9">&bull; Nicht nur Preis, sondern auch Qualität,<BR/>  Kundendienst, Werbung &amp; Marketing-Mix</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+    c_wirk.node(
+        "selbstregulierung",
+        label='<<B>Soziale Selbstregulierung &amp; Signale</B><BR/><FONT POINT-SIZE="9">&bull; Zähmt Selbstinteresse &amp; begrenzt Macht<BR/>&bull; Preise &amp; Ungleichgewichte steuern Plananpassung</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+    c_wirk.node(
+        "unternehmensebene",
+        label='<<B>Unternehmensebene</B><BR/><FONT POINT-SIZE="9">&bull; Findigkeit, Lernprozesse &amp; Wissensschutz<BR/>&bull; Aufbau oder Aufholen von Vorsprüngen</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+
+dot.edge("klassisch", "parameter")
+dot.edge("evolutorisch", "unternehmensebene")
+dot.edge("entdeckung", "selbstregulierung")
+dot.edge("parameter", "selbstregulierung", style="dashed")
+dot.edge("unternehmensebene", "selbstregulierung", style="dashed")
+
+# 4. Cluster: Ergebnisse funktionierenden Wettbewerbs
+with dot.subgraph(name="cluster_ergebnisse") as c_erg:
+    c_erg.attr(
+        label="Ergebnisse funktionierenden Wettbewerbs",
+        style="rounded,dashed",
+        color="#15803D",
+        fontcolor="#14532D",
+        fontsize="11"
+    )
+    c_erg.node(
+        "verbraucher_qualitaet",
+        label='<<B>Verbraucherschutz &amp; Innovation</B><BR/><FONT POINT-SIZE="9">&bull; Verhindert ausbeuterische Preise<BR/>&bull; Raum für neue Wünsche; kein Verharren<BR/>  in Bequemlichkeit &rarr; Produkt-/Prozessverbesserung</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_erg.node(
+        "effizienz_wissen",
+        label='<<B>Allokationseffizienz &amp; Wissensdynamik</B><BR/><FONT POINT-SIZE="9">&bull; Neoklassik: verschwendungsfreier Ressourceneinsatz<BR/>&bull; Evolutorisch: Abbau von Wissensasymmetrien,<BR/>  neue Handlungsoptionen &amp; Märkte</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_erg.node(
+        "freiheit_regeln",
+        label='<<B>Freiheit &amp; Regelgerechtes Verhalten</B><BR/><FONT POINT-SIZE="9">&bull; Schutz individueller Handlungsfreiheit vor Zwang<BR/>&bull; Sicherung der Einhaltung fairer Regeln</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+
+dot.edge("selbstregulierung", "verbraucher_qualitaet")
+dot.edge("selbstregulierung", "effizienz_wissen")
+dot.edge("selbstregulierung", "freiheit_regeln")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wettbewerb_begriff_wirkung_ergebnisse", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Evolutorische Sicht auf Wettbewerb](wettbewerb_begriff_wirkung_ergebnisse.svg)
 
 ## Ziele der Wettbewerbspolitik
 
