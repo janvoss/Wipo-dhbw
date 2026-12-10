@@ -1,1 +1,576 @@
 # Wettbewerb
+
+## Wettbewerbskonzepte
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wettbewerbskonzeptionen",
+    comment="Systematik der Wettbewerbskonzeptionen in der Wirtschaftspolitik",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Ausgangspunkt
+dot.node(
+    "root",
+    label='''<<B>Wettbewerbskonzeptionen</B><BR/><FONT POINT-SIZE="9">Ursache-Wirkungs-Zusammenhänge &amp; Ziel-Mittel-Verhältnis<BR/>zur Ausgestaltung und Sicherung des Wettbewerbs</FONT>>''',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Zwei Hauptstränge
+dot.node(
+    "pessimistisch",
+    label='''<<B>Wettbewerbspessimistischere Konzeptionen</B><BR/><FONT POINT-SIZE="9">Tendenz zur Wettbewerbsbeschränkung → Staatlicher Eingriffsbedarf</FONT>>''',
+    fillcolor="#FEE2E2",
+    fontcolor="#7F1D1D",
+    color="#B91C1C"
+)
+
+dot.node(
+    "optimistisch",
+    label='''<<B>Wettbewerbsoptimistischere Konzeptionen</B><BR/><FONT POINT-SIZE="9">Vertrauen in Selbstregulierung → Fokus auf Rahmenbedingungen</FONT>>''',
+    fillcolor="#DCFCE7",
+    fontcolor="#14532D",
+    color="#15803D"
+)
+
+dot.edge("root", "pessimistisch")
+dot.edge("root", "optimistisch")
+
+# 3. Cluster: Wettbewerbspessimistischere Konzeptionen
+with dot.subgraph(name="cluster_pessimistisch") as c1:
+    c1.attr(
+        label="Interventions- & Strukturorientierte Ansätze",
+        style="rounded,dashed",
+        color="#DC2626",
+        fontcolor="#991B1B",
+        fontsize="11"
+    )
+    c1.node(
+        "ordo",
+        label='''<<B>Ordoliberalismus (Eucken)</B><BR/><FONT POINT-SIZE="9">• Ideal: Vollständige Konkurrenz<BR/>• Neigung zu Kartellen &amp; Marktmacht<BR/>• Starker Staat: Wettbewerbsordnung<BR/>  (konstituierende/regulierende Prinzipien)<BR/>• Kritik: Statische Preisfokussierung</FONT>>''',
+        fillcolor="#FEF2F2",
+        color="#EF4444"
+    )
+    c1.node(
+        "workability",
+        label='''<<B>Workability / Harvard School (Clark, Kantzenbach)</B><BR/><FONT POINT-SIZE="9">• Funktionsfähige Konkurrenz (Second-Best)<BR/>• SCP-Schema: Struktur → Verhalten → Ergebnis<BR/>• Dilemma-These: Skaleneffekte vs. Freiheit<BR/>• Staatliche Strukturkorrekturen bei Mängeln</FONT>>''',
+        fillcolor="#FEF2F2",
+        color="#EF4444"
+    )
+    c1.node(
+        "post_chicago",
+        label='''<<B>Post-Chicago School</B><BR/><FONT POINT-SIZE="9">• Kritik an statischer Chicago School<BR/>• Dynamische Spieltheorie: Strategische<BR/>  Behinderung (Unterkostenverkäufe, Sperren)<BR/>• Gezielte Eingriffe für konsumentennahe Preise</FONT>>''',
+        fillcolor="#FEF2F2",
+        color="#EF4444"
+    )
+
+dot.edge("pessimistisch", "ordo")
+dot.edge("pessimistisch", "workability")
+dot.edge("pessimistisch", "post_chicago")
+
+# 4. Cluster: Wettbewerbsoptimistischere Konzeptionen
+with dot.subgraph(name="cluster_optimistisch") as c2:
+    c2.attr(
+        label="Prozess-, Evolutions- & Bestreitbarkeitsansätze",
+        style="rounded,dashed",
+        color="#16A34A",
+        fontcolor="#166534",
+        fontsize="11"
+    )
+    c2.node(
+        "austrian",
+        label='''<<B>Österreichische Schule (Hayek) &amp; Neo-Österr.</B><BR/><FONT POINT-SIZE="9">• Wettbewerb als evolutorisches Entdeckungsverfahren<BR/>• Temporäre Pioniergewinne als Innovationsmotor<BR/>• Staat sichert nur Eigentums-/Vertrags-/Patentrechte</FONT>>''',
+        fillcolor="#F0FDF4",
+        color="#22C55E"
+    )
+    c2.node(
+        "hoppmann",
+        label='''<<B>Konzeption des freien Wettbewerbs (Hoppmann)</B><BR/><FONT POINT-SIZE="9">• Schutz der individuellen Wettbewerbsfreiheit<BR/>• Kein deterministischer SCP-Zusammenhang<BR/>• Kein Eingriff wegen mangelnder Prognostizierbarkeit</FONT>>''',
+        fillcolor="#F0FDF4",
+        color="#22C55E"
+    )
+    c2.node(
+        "chicago",
+        label='''<<B>Chicago School (Stigler, Posner, Demsetz)</B><BR/><FONT POINT-SIZE="9">• Evolutionsbiologische Selektion effizienter Größen<BR/>• Konzentration = Effizienz- &amp; Größenvorteile<BR/>• Kontrolle fast nur bei horizontalen Kartellen</FONT>>''',
+        fillcolor="#F0FDF4",
+        color="#22C55E"
+    )
+    c2.node(
+        "contestable",
+        label='''<<B>Bestreitbare Märkte (Baumol)</B><BR/><FONT POINT-SIZE="9">• Potenzieller Wettbewerb diszipliniert Monopole<BR/>• Abbau von Marktaustrittsbarrieren &amp; Regulierung<BR/>• Kritik: Versunkene Kosten als reale Hürde</FONT>>''',
+        fillcolor="#F0FDF4",
+        color="#22C55E"
+    )
+
+dot.edge("optimistisch", "austrian")
+dot.edge("optimistisch", "hoppmann")
+dot.edge("optimistisch", "chicago")
+dot.edge("optimistisch", "contestable")
+
+# 5. Synthese & Moderne Praxis
+dot.node(
+    "european",
+    label='''<<B>European School (EU-Kommission)</B><BR/><FONT POINT-SIZE="9">• Synthese: Ordoliberale Grundwerte + Spieltheorie / New IO<BR/>• Empirische Einzelfallprüfung (Rule of Reason)</FONT>>''',
+    fillcolor="#EFF6FF",
+    fontcolor="#1E3A8A",
+    color="#2563EB"
+)
+
+dot.node(
+    "praxis",
+    label='''<<B>Gesamtschau &amp; Moderne Wettbewerbspolitik</B><BR/><FONT POINT-SIZE="9">Keine Einzelkonzeption löst alle Aufgaben isoliert → Abwägung im Einzelfall</FONT>>''',
+    fillcolor="#F1F5F9",
+    fontcolor="#0F172A",
+    color="#334155"
+)
+
+dot.edge("ordo", "european")
+dot.edge("post_chicago", "european")
+dot.edge("workability", "praxis")
+dot.edge("european", "praxis")
+dot.edge("austrian", "praxis")
+dot.edge("hoppmann", "praxis")
+dot.edge("chicago", "praxis")
+dot.edge("contestable", "praxis")
+
+# 6. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wettbewerbskonzeptionen", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Wettbewerbskonzepte](wettbewerbskonzeptionen.svg)
+
+## Ziele der Wettbewerbspolitik
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wettbewerbspolitik_Ziele_Funktionen",
+    comment="Ziele und Funktionen der Wettbewerbspolitik",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Übergeordnetes Ziel & Ordnungsrahmen
+dot.node(
+    "root",
+    label='<<B>Übergeordnetes Ziel der Wettbewerbspolitik</B><BR/><FONT POINT-SIZE="9">Errichten, schützen &amp; fördern der Funktionsfähigkeit des Wettbewerbs<BR/>als konstituierendes Element der marktwirtschaftlichen Ordnung</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+dot.node(
+    "rahmen",
+    label='<<B>Rechtlicher Rahmen &amp; Wohlfahrtsziel</B><BR/><FONT POINT-SIZE="9">&bull; Wettbewerb nicht naturgegeben &rarr; Wirtschaftsverfassung &amp; Recht binden Macht<BR/>&bull; Verhindert Marktversagen &amp; maximiert Gesamtwohlstand / sozialen Überschuss</FONT>>',
+    fillcolor="#EFF6FF",
+    fontcolor="#1E3A8A",
+    color="#2563EB"
+)
+
+dot.edge("root", "rahmen")
+
+# 2. Cluster: Effizienz- & Innovationsziele
+with dot.subgraph(name="cluster_effizienz") as c_eff:
+    c_eff.attr(
+        label="Allokative &amp; Dynamische Effizienzziele",
+        style="rounded,dashed",
+        color="#0284C7",
+        fontcolor="#0369A1",
+        fontsize="11"
+    )
+    c_eff.node(
+        "statisch",
+        label='<<B>Statische Effizienz (Allokationsfunktion)</B><BR/><FONT POINT-SIZE="9">&bull; Produktion zu minimalen Kosten &amp; Konsumentensouveränität<BR/>&bull; Lenkung knapper Ressourcen in produktivste Verwendungen<BR/>&bull; Praxis (EU &amp; USA): Konsumentenwohlfahrt (Preise nahe GK, Qualität)</FONT>>',
+        fillcolor="#F0F9FF",
+        color="#0284C7"
+    )
+    c_eff.node(
+        "dynamisch",
+        label='<<B>Dynamische Effizienz (Innovationsziel)</B><BR/><FONT POINT-SIZE="9">&bull; Dezentrales Such- &amp; Entdeckungsverfahren für neue Produkte/Verfahren<BR/>&bull; Verbreitung durch Nachahmung &rarr; langfristiger Wohlstand<BR/>&bull; F&amp;E-Anreize sichern, ohne dauerhafte Marktmacht zu verfestigen</FONT>>',
+        fillcolor="#F0F9FF",
+        color="#0284C7"
+    )
+
+dot.edge("rahmen", "statisch")
+dot.edge("rahmen", "dynamisch")
+
+# 3. Cluster: Distributive & Gesellschaftspolitische Dimension
+with dot.subgraph(name="cluster_gesellschaft") as c_ges:
+    c_ges.attr(
+        label="Distributive &amp; Gesellschaftspolitische Dimension",
+        style="rounded,dashed",
+        color="#15803D",
+        fontcolor="#166534",
+        fontsize="11"
+    )
+    c_ges.node(
+        "verteilung",
+        label='<<B>Verteilungsfunktion</B><BR/><FONT POINT-SIZE="9">&bull; Leistungsgerechte Entlohnung statt Marktmacht- oder Privilegienrenten<BR/>&bull; Gewinne spiegeln bessere Leistungen für Konsumenten wider</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_ges.node(
+        "freiheit",
+        label='<<B>Freiheits- &amp; Kontrollfunktion</B><BR/><FONT POINT-SIZE="9">&bull; Alternative Anbieter &amp; Nachfrager schaffen Wahlmöglichkeiten<BR/>&bull; Begrenzt Macht, schützt vor Ausbeutung &amp; sichert Entfaltungsfreiheit</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+
+dot.edge("rahmen", "verteilung")
+dot.edge("rahmen", "freiheit")
+
+# 4. Synthese: Gesamtwohlstand & Offene Gesellschaft
+dot.node(
+    "synthese",
+    label='<<B>Gesamtwirkung im Marktprozess</B><BR/><FONT POINT-SIZE="9">Effiziente Allokation, fortlaufende Innovation, leistungsgerechte Verteilung<BR/>und Schutz individueller Wettbewerbsfreiheit</FONT>>',
+    fillcolor="#F8FAFC",
+    fontcolor="#0F172A",
+    color="#334155"
+)
+
+dot.edge("statisch", "synthese")
+dot.edge("dynamisch", "synthese")
+dot.edge("verteilung", "synthese")
+dot.edge("freiheit", "synthese")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wettbewerbspolitik_ziele_funktionen", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Ziele der Wettbewerbspolitik](wettbewerbspolitik_ziele_funktionen.svg)
+
+## Träger der Wettbewerbspolitik
+
+```{python}
+#| output: false
+
+import graphviz
+from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wettbewerbspolitik_Institutionen",
+    comment="Institutionelle Ebenen und Durchsetzung der Wettbewerbspolitik",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Ausgangspunkt
+dot.node(
+    "root",
+    label='<<B>Durchführung &amp; Durchsetzung der Wettbewerbspolitik</B><BR/><FONT POINT-SIZE="9">Mehrebenenstruktur aus supranationalen, staatlichen, regulierenden,<BR/>beratenden, privaten und gerichtlichen Institutionen</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Cluster: Europäische Union (Supranationale Ebene)
+with dot.subgraph(name="cluster_eu") as c_eu:
+    c_eu.attr(
+        label="Ebene der Europäischen Union (bei Auswirkung auf zwischenstaatlichen Handel)",
+        style="rounded,dashed",
+        color="#1D4ED8",
+        fontcolor="#1E3A8A",
+        fontsize="11"
+    )
+    c_eu.node(
+        "eu_kom",
+        label='<<B>Europäische Kommission (GD Wettbewerb)</B><BR/><FONT POINT-SIZE="9">&bull; Allgemeines Kartellverbot &amp; Missbrauchsverbot<BR/>&bull; Fusionskontrolle (gemeinschaftsweite Bedeutung)<BR/>&bull; Beihilfenkontrolle (staatliche Subventionen)</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_eu.node(
+        "eu_gerichte",
+        label='<<B>Gericht der EU (EuG) &amp; EuGH</B><BR/><FONT POINT-SIZE="9">&bull; Rechtmäßigkeitskontrolle von Kommissionsentscheidungen</FONT>>',
+        fillcolor="#DBEAFE",
+        color="#1D4ED8"
+    )
+
+dot.edge("root", "eu_kom")
+dot.edge("eu_kom", "eu_gerichte")
+
+# 3. Cluster: Nationale Ebene Deutschland (Behörden, Politik & Beratung)
+with dot.subgraph(name="cluster_de") as c_de:
+    c_de.attr(
+        label="Nationale Ebene in Deutschland",
+        style="rounded,dashed",
+        color="#15803D",
+        fontcolor="#14532D",
+        fontsize="11"
+    )
+    c_de.node(
+        "bka",
+        label='<<B>Bundeskartellamt (Bonn)</B><BR/><FONT POINT-SIZE="9">&bull; Unabhängig; gerichtsförmige Beschlussabteilungen<BR/>&bull; Kartellverfolgung, Fusionskontrolle, Missbrauchsaufsicht<BR/>&bull; &sect; 19a GWB: Digitale Konzerne mit überragender<BR/>  marktübergreifender Bedeutung</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_de.node(
+        "bmwk",
+        label='<<B>Bundesministerium für Wirtschaft</B><BR/><FONT POINT-SIZE="9">&bull; Ministererlaubnis bei untersagten Fusionen<BR/>&bull; Voraussetzung: überragende gesamtwirtschaftliche<BR/>  Vorteile oder Allgemeininteresse</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+    c_de.node(
+        "monopolkomm",
+        label='<<B>Monopolkommission</B><BR/><FONT POINT-SIZE="9">&bull; Unabhängiges Beratungsgremium<BR/>&bull; Hauptgutachten (alle 2 Jahre zu Konzentration)<BR/>  sowie Sondergutachten</FONT>>',
+        fillcolor="#F8FAFC",
+        color="#475569"
+    )
+
+dot.edge("root", "bka")
+dot.edge("bka", "bmwk", style="dashed")
+dot.edge("root", "monopolkomm", style="dashed")
+
+# 4. Sektorspezifische Regulierung, Private Durchsetzung & Gerichte
+dot.node(
+    "bnetza",
+    label='<<B>Bundesnetzagentur (Sektorenregulierung)</B><BR/><FONT POINT-SIZE="9">&bull; Telekommunikation, Post, Energie, Eisenbahn<BR/>&bull; Diskriminierungsfreier Netzzugang &amp; Entgeltregulierung<BR/>  bei natürlichen Monopolstrukturen</FONT>>',
+    fillcolor="#F3E8FF",
+    fontcolor="#4C1D95",
+    color="#7C3AED"
+)
+
+dot.node(
+    "privat",
+    label='<<B>Private Rechtsdurchsetzung</B><BR/><FONT POINT-SIZE="9">&bull; Eigenständige Unterlassungs- &amp; Schadensersatzklagen<BR/>  betroffener Unternehmen gegen Wettbewerbsverstöße</FONT>>',
+    fillcolor="#FEF2F2",
+    fontcolor="#7F1D1D",
+    color="#DC2626"
+)
+
+dot.node(
+    "de_gerichte",
+    label='<<B>Zivil- &amp; Kartellgerichte</B><BR/><FONT POINT-SIZE="9">&bull; Überprüfung von BKA-Beschlüssen &amp; Bußgeldern<BR/>&bull; Verfahren der privaten Rechtsdurchsetzung</FONT>>',
+    fillcolor="#F1F5F9",
+    fontcolor="#0F172A",
+    color="#334155"
+)
+
+dot.edge("root", "bnetza")
+dot.edge("root", "privat")
+dot.edge("bka", "de_gerichte")
+dot.edge("privat", "de_gerichte")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wettbewerbspolitik_institutionen", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Träger der Wettbewerbspolitik](wettbewerbspolitik_institutionen.svg)
+
+## Instrumente der Wettbewerbspolitik
+
+```{python}
+#| output: false
+
+import graphviz
+# from IPython.display import display
+
+# Gerichteten Graphen initialisieren
+dot = graphviz.Digraph(
+    name="Wettbewerbspolitik_Instrumentarium",
+    comment="Zentrale Säulen, EU-Ergänzungen und Durchsetzungsinstrumente der Wettbewerbspolitik",
+    format="svg"
+)
+
+# Globale Layout- und Styling-Attribute
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.45",
+    ranksep="0.65",
+    fontname="Helvetica,Arial,sans-serif",
+    bgcolor="white"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="10.5",
+    margin="0.16,0.12",
+    penwidth="1.3"
+)
+
+dot.attr(
+    "edge",
+    fontname="Helvetica,Arial,sans-serif",
+    fontsize="9",
+    color="#475569",
+    penwidth="1.2"
+)
+
+# 1. Dach: Instrumentarium im GWB & EU-Wettbewerbsrecht
+dot.node(
+    "root",
+    label='<<B>Instrumentarium der Wettbewerbspolitik</B><BR/><FONT POINT-SIZE="9">Verankert im deutschen GWB sowie im europäischen Wettbewerbsrecht (AEUV / FKVO)</FONT>>',
+    fillcolor="#1E293B",
+    fontcolor="white",
+    color="#0F172A"
+)
+
+# 2. Cluster: Drei zentrale Säulen
+with dot.subgraph(name="cluster_saeulen") as c_saeulen:
+    c_saeulen.attr(
+        label="Drei zentrale Säulen (GWB &amp; AEUV)",
+        style="rounded,dashed",
+        color="#1D4ED8",
+        fontcolor="#1E3A8A",
+        fontsize="11"
+    )
+    c_saeulen.node(
+        "kartellverbot",
+        label='<<B>1. Kartellverbot mit Ausnahmen</B><BR/><FONT POINT-SIZE="9">&sect; 1 GWB / Art. 101 AEUV<BR/>&bull; Verbot wettbewerbsbeschränkender Vereinbarungen,<BR/>  Beschlüsse &amp; abgestimmter Verhaltensweisen<BR/>&bull; Horizontale Absprachen (z. B. Preise) schränken<BR/>  Entdeckungsverfahren &amp; Auswahlfreiheit ein<BR/>&bull; Ausnahmen: Mittelstandskartelle, Effizienzgewinne<BR/>  (keine wesentliche Wettbewerbsausschaltung)</FONT>>',
+        fillcolor="#EFF6FF",
+        color="#2563EB"
+    )
+    c_saeulen.node(
+        "fusionskontrolle",
+        label='<<B>2. Präventive Fusionskontrolle</B><BR/><FONT POINT-SIZE="9">Strukturpolitik gegen Marktbeherrschung im Vorfeld<BR/>&bull; Anmeldepflicht &amp; Vollzugsverbot ab Schwellenwerten<BR/>  (DE: u. a. &ge; 500 Mio. &euro; Weltumsatz; EU: One Stop Shopping)<BR/>&bull; Mehrstufige Prüfung: Freigabe, Auflagen (z. B. Sparten-<BR/>  verkauf), Untersagung; Ausnahmefall: Ministererlaubnis</FONT>>',
+        fillcolor="#F0FDF4",
+        color="#16A34A"
+    )
+    c_saeulen.node(
+        "missbrauchsverbot",
+        label='<<B>3. Missbrauchsverbot</B><BR/><FONT POINT-SIZE="9">&sect; 19 GWB / Art. 102 AEUV (Marktbeherrscher)<BR/>&bull; Internes Leistungswachstum erlaubt, Verhaltensregeln<BR/>  begrenzen Machtspielräume<BR/>&bull; Ausbeutungsmissbrauch (z. B. überhöhte Preise) &amp;<BR/>  Behinderungsmissbrauch (gegen Wettbewerber)<BR/>&bull; Erweiterungen: Digitalkonzerne (§ 19a GWB) &amp;<BR/>  Abhilfemaßnahmen nach Sektoruntersuchungen</FONT>>',
+        fillcolor="#FFFBEB",
+        color="#D97706"
+    )
+
+dot.edge("root", "kartellverbot")
+dot.edge("root", "fusionskontrolle")
+dot.edge("root", "missbrauchsverbot")
+
+# 3. Ergänzung auf EU-Ebene: Staatliche Wettbewerbsbeschränkungen
+dot.node(
+    "eu_staat",
+    label='<<B>EU-Ergänzung: Staatliche Wettbewerbsbeschränkungen</B><BR/><FONT POINT-SIZE="9">&bull; Beihilfenkontrolle gegen wettbewerbsverzerrende staatliche Subventionen<BR/>&bull; Vorschriften gegen staatliche Monopole</FONT>>',
+    fillcolor="#F3E8FF",
+    fontcolor="#4C1D95",
+    color="#7C3AED"
+)
+
+dot.edge("root", "eu_staat", style="dashed")
+
+# 4. Praktische Durchsetzungsinstrumente der Behörden
+dot.node(
+    "durchsetzung",
+    label='<<B>Praktische Durchsetzungsinstrumente (z. B. BKA &amp; EU-Kommission)</B><BR/><FONT POINT-SIZE="9">Auskunftsrechte &bull; Untersagungsverfügungen &bull; Sektoruntersuchungen &bull; Hohe Geldbußen</FONT>>',
+    fillcolor="#F8FAFC",
+    fontcolor="#0F172A",
+    color="#334155"
+)
+
+dot.edge("kartellverbot", "durchsetzung")
+dot.edge("fusionskontrolle", "durchsetzung")
+dot.edge("missbrauchsverbot", "durchsetzung")
+dot.edge("eu_staat", "durchsetzung")
+
+# 5. Ausgabe im Notebook & Speicherung als SVG
+# display(dot)
+output_path = dot.render(filename="wettbewerbspolitik_instrumentarium", format="svg", cleanup=True)
+print(f"SVG erfolgreich gespeichert unter: {output_path}")
+```
+
+![Instrumente der Wettbewerbspolitik](wettbewerbspolitik_instrumentarium.svg)

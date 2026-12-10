@@ -242,6 +242,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#was-sagen-die-lehrbücher" id="toc-was-sagen-die-lehrbücher" class="nav-link" data-scroll-target="#was-sagen-die-lehrbücher"><span class="header-section-number">1.3.4</span> Was sagen die Lehrbücher?</a></li>
   </ul></li>
   <li><a href="#entwicklung-wirtschaftspolitischer-kernvariablen" id="toc-entwicklung-wirtschaftspolitischer-kernvariablen" class="nav-link" data-scroll-target="#entwicklung-wirtschaftspolitischer-kernvariablen"><span class="header-section-number">1.4</span> Entwicklung wirtschaftspolitischer Kernvariablen</a></li>
+  <li><a href="#zusammenfassung-handlungsfelder-und-instrumente-der-wirtschaftspolitik" id="toc-zusammenfassung-handlungsfelder-und-instrumente-der-wirtschaftspolitik" class="nav-link" data-scroll-target="#zusammenfassung-handlungsfelder-und-instrumente-der-wirtschaftspolitik"><span class="header-section-number">1.5</span> Zusammenfassung: Handlungsfelder und Instrumente der Wirtschaftspolitik</a></li>
   </ul>
 </nav>
     </div>
@@ -1234,6 +1235,231 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 </div>
+</div>
+</section>
+<section id="zusammenfassung-handlungsfelder-und-instrumente-der-wirtschaftspolitik" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="zusammenfassung-handlungsfelder-und-instrumente-der-wirtschaftspolitik"><span class="header-section-number">1.5</span> Zusammenfassung: Handlungsfelder und Instrumente der Wirtschaftspolitik</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># from IPython.display import SVG, display</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> graphviz</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_economic_policy_graph() <span class="op">-&gt;</span> graphviz.Digraph:</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    dot <span class="op">=</span> graphviz.Digraph(</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>        name<span class="op">=</span><span class="st">"Wirtschaftspolitik_Staatsfunktionen"</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">format</span><span class="op">=</span><span class="st">"svg"</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        engine<span class="op">=</span><span class="st">"dot"</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Globale Layout- und Stilattribute</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    dot.attr(</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        rankdir<span class="op">=</span><span class="st">"TD"</span>,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        splines<span class="op">=</span><span class="st">"ortho"</span>,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        nodesep<span class="op">=</span><span class="st">"0.35"</span>,</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>        ranksep<span class="op">=</span><span class="st">"0.75"</span>,</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        pad<span class="op">=</span><span class="st">"0.4"</span>,</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>        fontname<span class="op">=</span><span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>        bgcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    dot.attr(</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"node"</span>,</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>        shape<span class="op">=</span><span class="st">"box"</span>,</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        fontname<span class="op">=</span><span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="st">"11"</span>,</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>        margin<span class="op">=</span><span class="st">"0.16,0.10"</span>,</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>        penwidth<span class="op">=</span><span class="st">"1.4"</span>,</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#334155"</span>,</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#F8FAFC"</span>,</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    dot.attr(</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">"edge"</span>,</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>        fontname<span class="op">=</span><span class="st">"Helvetica, Arial, sans-serif"</span>,</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="st">"9.5"</span>,</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#64748B"</span>,</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>        penwidth<span class="op">=</span><span class="st">"1.3"</span>,</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Oberstes Ziel &amp; Grundwerte</span></span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    dot.node(</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wohlstand"</span>,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span>(</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Gesellschaftlicher Wohlstand &amp; Handlungsauftrag</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Grundwerte: Freiheit · Gerechtigkeit · Sicherheit</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Regelbasiert, verlässlich, markt- und rechtssicher"</span></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>        shape<span class="op">=</span><span class="st">"folder"</span>,</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#E2E8F0"</span>,</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#0F172A"</span>,</span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>        penwidth<span class="op">=</span><span class="st">"2.0"</span>,</span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>        fontsize<span class="op">=</span><span class="st">"12"</span>,</span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cluster 1: Allokation</span></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_allokation"</span>) <span class="im">as</span> c:</span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a>        c.attr(</span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"1. Allokationsfunktion (Effizienz)"</span>,</span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>            style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#EFF6FF"</span>,</span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#2563EB"</span>,</span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a>            fontcolor<span class="op">=</span><span class="st">"#1E3A8A"</span>,</span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>            <span class="st">"allo_main"</span>,</span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Allokation</span><span class="ch">\n</span><span class="st">Effiziente Nutzung knapper Ressourcen</span><span class="ch">\n</span><span class="st">(Pareto-Effizienz)"</span>,</span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#DBEAFE"</span>,</span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#1D4ED8"</span>,</span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.8"</span>,</span>
+<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a>            <span class="st">"allo_versagen"</span>,</span>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Marktversagen:</span><span class="ch">\n</span><span class="st">• Öffentliche Güter (Nicht-Rivalität,</span><span class="ch">\n</span><span class="st">  Nicht-Ausschließbarkeit, Trittbrettfahrer)</span><span class="ch">\n</span><span class="st">• Externe Effekte (z. B. neg. extern)</span><span class="ch">\n</span><span class="st">• Asymmetrische Info &amp; Nat. Monopole"</span>,</span>
+<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#3B82F6"</span>,</span>
+<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a>            <span class="st">"allo_massnahmen"</span>,</span>
+<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Instrumente:</span><span class="ch">\n</span><span class="st">• Bereitstellung öffentlicher Güter</span><span class="ch">\n</span><span class="st">• Internalisierung (Steuern / Subventionen)</span><span class="ch">\n</span><span class="st">• Regulierung natürlicher Monopole"</span>,</span>
+<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#3B82F6"</span>,</span>
+<span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"allo_main"</span>, <span class="st">"allo_versagen"</span>, label<span class="op">=</span><span class="st">"Auslöser"</span>)</span>
+<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"allo_versagen"</span>, <span class="st">"allo_massnahmen"</span>, label<span class="op">=</span><span class="st">"Korrektur"</span>)</span>
+<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cluster 2: Distribution</span></span>
+<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_distribution"</span>) <span class="im">as</span> c:</span>
+<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a>        c.attr(</span>
+<span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"2. Distributionsfunktion (Gerechtigkeit)"</span>,</span>
+<span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a>            style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#F0FDF4"</span>,</span>
+<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#16A34A"</span>,</span>
+<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a>            fontcolor<span class="op">=</span><span class="st">"#14532D"</span>,</span>
+<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a>            <span class="st">"dist_main"</span>,</span>
+<span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Distribution</span><span class="ch">\n</span><span class="st">Korrigierende Umverteilung</span><span class="ch">\n</span><span class="st">(Primär- → Sekundärverteilung)"</span>,</span>
+<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#DCFCE7"</span>,</span>
+<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#15803D"</span>,</span>
+<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.8"</span>,</span>
+<span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a>            <span class="st">"dist_motive"</span>,</span>
+<span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Begründungen:</span><span class="ch">\n</span><span class="st">• Distributives Marktversagen / Fairness</span><span class="ch">\n</span><span class="st">• Versicherungsmotiv (Einkommensrisiken)</span><span class="ch">\n</span><span class="st">• Schutzmotiv (sozialer Frieden)"</span>,</span>
+<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#22C55E"</span>,</span>
+<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a>            <span class="st">"dist_massnahmen"</span>,</span>
+<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Instrumente:</span><span class="ch">\n</span><span class="st">• Konstitutionell verankerte, regelbasierte</span><span class="ch">\n</span><span class="st">  Steuer- und Transfersysteme</span><span class="ch">\n</span><span class="st">• Rechtssicherheit statt Willkür"</span>,</span>
+<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#22C55E"</span>,</span>
+<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"dist_main"</span>, <span class="st">"dist_motive"</span>, label<span class="op">=</span><span class="st">"Motive"</span>)</span>
+<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"dist_motive"</span>, <span class="st">"dist_massnahmen"</span>, label<span class="op">=</span><span class="st">"Umsetzung"</span>)</span>
+<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cluster 3: Stabilisierung</span></span>
+<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> dot.subgraph(name<span class="op">=</span><span class="st">"cluster_stabilisierung"</span>) <span class="im">as</span> c:</span>
+<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a>        c.attr(</span>
+<span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"3. Stabilisierungsfunktion (Gleichgewicht)"</span>,</span>
+<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a>            style<span class="op">=</span><span class="st">"rounded,filled"</span>,</span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFBEB"</span>,</span>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#D97706"</span>,</span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a>            fontcolor<span class="op">=</span><span class="st">"#78350F"</span>,</span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a>            <span class="st">"stab_main"</span>,</span>
+<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Stabilisierung</span><span class="ch">\n</span><span class="st">Dämpfung von Konjunkturschwankungen</span><span class="ch">\n</span><span class="st">(Gesamtwirtschaftl. Gleichgewicht)"</span>,</span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FEF3C7"</span>,</span>
+<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#B45309"</span>,</span>
+<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a>            penwidth<span class="op">=</span><span class="st">"1.8"</span>,</span>
+<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a>            <span class="st">"stab_ziele"</span>,</span>
+<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Schocks &amp; Ziele (Stabilitätsgesetz):</span><span class="ch">\n</span><span class="st">• Schocks/Krisen: Rezession, Arbeitslosigkeit,</span><span class="ch">\n</span><span class="st">  Inflation</span><span class="ch">\n</span><span class="st">• 4 Teilziele: Beschäftigung, Preisniveau,</span><span class="ch">\n</span><span class="st">  stetiges Wachstum, Außenwirtschaft"</span>,</span>
+<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#F59E0B"</span>,</span>
+<span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a>        c.node(</span>
+<span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a>            <span class="st">"stab_massnahmen"</span>,</span>
+<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Ansätze &amp; Instrumente:</span><span class="ch">\n</span><span class="st">• Keynesianismus: antizyklische</span><span class="ch">\n</span><span class="st">  Nachfragesteuerung</span><span class="ch">\n</span><span class="st">• Neoklassik: angebotsorientierte</span><span class="ch">\n</span><span class="st">  Verstetigung (Geld- &amp; Fiskalpolitik)"</span>,</span>
+<span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a>            fillcolor<span class="op">=</span><span class="st">"#FFFFFF"</span>,</span>
+<span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span><span class="st">"#F59E0B"</span>,</span>
+<span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"stab_main"</span>, <span class="st">"stab_ziele"</span>, label<span class="op">=</span><span class="st">"Ausrichtung"</span>)</span>
+<span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a>        c.edge(<span class="st">"stab_ziele"</span>, <span class="st">"stab_massnahmen"</span>, label<span class="op">=</span><span class="st">"Steuerung"</span>)</span>
+<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Wechselwirkungen &amp; Spannungsfelder</span></span>
+<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a>    dot.node(</span>
+<span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wechselwirkungen"</span>,</span>
+<span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span>(</span>
+<span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Wechselwirkungen &amp; Spannungsfelder</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a>            <span class="st">"• Zielkonflikt: Umverteilung vs. Leistungsanreize / Effizienz</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a>            <span class="st">"• 2. Hauptsatz der Wohlfahrtsökonomik: Vorab-Umverteilung</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a>            <span class="st">"  der Anfangsausstattung vereinbar mit Effizienz</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a>            <span class="st">"• Synergien: Sozialer Frieden stützt Stabilität; Stabilität</span><span class="ch">\n</span><span class="st">"</span></span>
+<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a>            <span class="st">"  schafft Planungssicherheit für effiziente Investitionen"</span></span>
+<span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a>        shape<span class="op">=</span><span class="st">"note"</span>,</span>
+<span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a>        fillcolor<span class="op">=</span><span class="st">"#F3E8FF"</span>,</span>
+<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#7E22CE"</span>,</span>
+<span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a>        fontcolor<span class="op">=</span><span class="st">"#3B0764"</span>,</span>
+<span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a>        penwidth<span class="op">=</span><span class="st">"1.5"</span>,</span>
+<span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Verbindungen zu den Hauptfunktionen und Wechselwirkungen</span></span>
+<span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a>    dot.edge(<span class="st">"wohlstand"</span>, <span class="st">"allo_main"</span>, color<span class="op">=</span><span class="st">"#1D4ED8"</span>, penwidth<span class="op">=</span><span class="st">"1.6"</span>)</span>
+<span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a>    dot.edge(<span class="st">"wohlstand"</span>, <span class="st">"dist_main"</span>, color<span class="op">=</span><span class="st">"#15803D"</span>, penwidth<span class="op">=</span><span class="st">"1.6"</span>)</span>
+<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a>    dot.edge(<span class="st">"wohlstand"</span>, <span class="st">"stab_main"</span>, color<span class="op">=</span><span class="st">"#B45309"</span>, penwidth<span class="op">=</span><span class="st">"1.6"</span>)</span>
+<span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a>    dot.edge(</span>
+<span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a>        <span class="st">"allo_massnahmen"</span>,</span>
+<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wechselwirkungen"</span>,</span>
+<span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"dashed"</span>,</span>
+<span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#7E22CE"</span>,</span>
+<span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Effizienz"</span>,</span>
+<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a>    dot.edge(</span>
+<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a>        <span class="st">"dist_massnahmen"</span>,</span>
+<span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wechselwirkungen"</span>,</span>
+<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"dashed"</span>,</span>
+<span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#7E22CE"</span>,</span>
+<span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Anreize &amp; Frieden"</span>,</span>
+<span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a>    dot.edge(</span>
+<span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a>        <span class="st">"stab_massnahmen"</span>,</span>
+<span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a>        <span class="st">"wechselwirkungen"</span>,</span>
+<span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a>        style<span class="op">=</span><span class="st">"dashed"</span>,</span>
+<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"#7E22CE"</span>,</span>
+<span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Planungssicherheit"</span>,</span>
+<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dot</span>
+<span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a>    output_basename <span class="op">=</span> <span class="st">"staatsfunktionen_wirtschaftspolitik"</span></span>
+<span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a>    svg_path <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>output_basename<span class="sc">}</span><span class="ss">.svg"</span></span>
+<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a>    graph <span class="op">=</span> build_economic_policy_graph()</span>
+<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Als SVG-Datei speichern (.render erzeugt '&lt;basename&gt;.svg')</span></span>
+<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a>    graph.render(filename<span class="op">=</span>output_basename, <span class="bu">format</span><span class="op">=</span><span class="st">"svg"</span>, cleanup<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>    <span class="co"># In IPython / Jupyter direkt anzeigen</span></span>
+<span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a><span class="co">#    display(SVG(filename=svg_path))</span></span>
+<span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"SVG erfolgreich gespeichert unter: </span><span class="sc">{</span>svg_path<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="staatsfunktionen_wirtschaftspolitik.svg" class="img-fluid figure-img"></p>
+<figcaption>Handlungsfelder und Instrumente der Wirtschaftspolitik</figcaption>
+</figure>
 </div>
 
 
