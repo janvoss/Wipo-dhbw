@@ -760,4 +760,25 @@ print(f"SVG Datei erfolgreich gespeichert unter: {svg_filename}")
 ```
 
 
+
 ![Wettbewerb und Preise](marktwirtschaft_preise_wettbewerb.svg)
+
+## Übungsfragen {-}
+
+1. **Pareto-Verbesserung und Pareto-Effizienz:** Definieren Sie beide Begriffe  und erläutern Sie, warum Pareto-Effizienz noch keine Aussage über die Verteilungsgerechtigkeit einer Güterzuordnung trifft.
+
+
+
+
+
+
+
+1. **Effizienzsteigerung durch mehr Wettbewerb:** Erklären Sie anhand des Vergleichs zwischen Monopol und vollkommener Konkurrenz (sowie der Idee zunehmenden Wettbewerbs), wie Wettbewerb den Wohlfahrtsverlust reduziert.
+
+1. **Erster Hauptsatz der Wohlfahrtsökonomik:** Formulieren Sie den Ersten Hauptsatz der Wohlfahrtsökonomik und leiten Sie daraus die wirtschaftspolitischen Implikationen für staatliche Eingriffe ab.
+
+1. **Zweiter Hauptsatz der Wohlfahrtsökonomik und das Umverteilungsdilemma:** Formulieren Sie den Zweiten Hauptsatz der Wohlfahrtsökonomik. Warum folgt daraus eine „Trennung von Allokation und Verteilung“, und worin besteht das praktische wirtschaftspolitische Dilemma bei der Umsetzung?
+
+1. **Das Preissystem als Kommunikations- und Nervensystem:** Welche Funktionen übernehmen Marktpreise jenseits der statischen Allokationseffizienz (insbesondere bei dezentral verstreutem Wissen und steigender Knappheit)?
+
+1. **Wettbewerb als Entdeckungsverfahren und dynamische Effizienz:** Erläutern Sie, warum Wettbewerb im Skript als „dynamischer Prozess der Rivalität“ und „Entdeckungsverfahren“ beschrieben wird und wie er über Gewinnaussichten zu dynamischer Effizienz und Machtbegrenzung beiträgt.
